@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8faf9">
+<meta name="description" content="Интерактивный тренажёр Про100: комментарий без пересказа. Критерий К2, задание 27, ЕГЭ-2027.">
+<title>Комментарий без воды. К2 — Про100</title>
+<style>
+:root{
+  --ink:oklch(31% .065 255); --ink-soft:oklch(43% .05 255);
+  --paper:oklch(98.5% .008 160); --surface:oklch(99.4% .004 160);
+  --line:oklch(88% .018 240); --lavender:oklch(87% .055 310);
+  --mint:oklch(91% .065 145); --blue:oklch(91% .055 220);
+  --peach:oklch(88% .085 55); --danger:oklch(52% .14 25);
+  --danger-bg:oklch(94% .035 25); --success:oklch(43% .10 155);
+  --radius:18px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+button,textarea{font:inherit}
+button{color:inherit}
+button,[role="button"]{touch-action:manipulation}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a{color:var(--ink);text-underline-offset:3px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--surface);padding:10px 16px;z-index:20;border-radius:8px}
+.skip:focus{top:12px}
+.shell{width:100%;max-width:var(--max);margin:0 auto;padding:20px 16px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:48px;height:48px;flex:0 0 48px}
+.brand strong{display:block;font-size:18px;line-height:1.2}
+.brand span{display:block;color:var(--ink-soft);font-size:13px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.score-pill{background:var(--mint);border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.icon-button{border:1px solid var(--line);background:transparent;border-radius:12px;min-height:44px;padding:8px 12px;cursor:pointer;transition:background .18s ease-out,transform .18s ease-out}
+.icon-button:hover{background:var(--blue)}
+.icon-button:active{transform:scale(.97)}
+.hero{display:grid;gap:20px;padding:32px 0 24px}
+.eyebrow{font-size:13px;line-height:1.3;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.06;letter-spacing:-.035em;margin-bottom:14px;max-width:760px}
+h2{font-size:clamp(25px,5vw,36px);line-height:1.15;letter-spacing:-.025em;margin-bottom:12px}
+h3{font-size:20px;line-height:1.3;margin-bottom:10px}
+.lead{font-size:18px;line-height:1.55;max-width:720px;margin-bottom:0;color:var(--ink-soft)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;font-weight:700;font-size:15px}
+.formula span{padding:7px 12px;border-radius:999px;background:var(--blue)}
+.formula span:nth-child(3){background:var(--lavender)}
+.formula b{font-weight:400;color:var(--ink-soft)}
+.exam-note{align-self:end;background:var(--peach);border-radius:var(--radius);padding:18px 20px;max-width:360px}
+.exam-note strong{display:block;font-size:22px;line-height:1.2;margin-bottom:6px}
+.exam-note p{margin:0;font-size:14px;line-height:1.5}
+.level-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.level-button{width:100%;min-height:58px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 6px;cursor:pointer;font-size:13px;line-height:1.25;transition:background .18s ease-out,transform .18s ease-out}
+.level-button:hover:not(:disabled){background:var(--blue)}
+.level-button:active:not(:disabled){transform:scale(.98)}
+.level-button[aria-current="step"]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
+.level-button.done:not([aria-current="step"]){background:var(--mint);border-color:transparent}
+.level-button:disabled{cursor:not-allowed;opacity:.48}
+.progress-wrap{margin-bottom:24px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-soft);margin-bottom:7px}
+.progress-track{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;background:var(--ink);border-radius:999px;transition:width .25s ease-out}
+.workspace{display:grid;gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.lab-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.lab-number{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px;background:var(--lavender);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.task-text{font-size:18px;line-height:1.55;margin-bottom:18px}
+.rule{border-radius:14px;background:var(--blue);padding:14px 16px;margin:0 0 18px;font-size:15px}
+.rule strong{display:block;margin-bottom:3px}
+.source{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 20px}
+.source summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;padding:8px 0}
+.source-body{padding:0 0 16px;font-size:15px;line-height:1.65}
+.source-body p{margin-bottom:10px}
+.source-body .problem{background:var(--mint);padding:12px 14px;border-radius:12px}
+.options{display:grid;gap:10px}
+.option{width:100%;min-height:52px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 16px;cursor:pointer;transition:background .18s ease-out,transform .18s ease-out,border-color .18s ease-out}
+.option:hover:not(:disabled){background:var(--blue);border-color:var(--ink-soft)}
+.option:active:not(:disabled){transform:scale(.99)}
+.option:disabled{cursor:default}
+.option.correct{background:var(--mint);border-color:var(--success);font-weight:700}
+.option.wrong{background:var(--danger-bg);border-color:var(--danger)}
+.feedback{margin-top:16px;padding:16px;border-radius:14px;background:var(--mint)}
+.feedback.error{background:var(--danger-bg)}
+.feedback strong{display:block;font-size:18px;margin-bottom:4px}
+.feedback p{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.primary,.secondary,.text-button{min-height:48px;border-radius:12px;padding:11px 18px;cursor:pointer;font-weight:700;transition:background .18s ease-out,color .18s ease-out,transform .18s ease-out}
+.primary{border:1px solid var(--ink);background:var(--ink);color:var(--surface)}
+.primary:hover:not(:disabled){background:var(--ink-soft)}
+.primary:active:not(:disabled),.secondary:active:not(:disabled),.text-button:active:not(:disabled){transform:scale(.98)}
+.primary:disabled{cursor:not-allowed;opacity:.45}
+.secondary{border:1px solid var(--ink);background:transparent}
+.secondary:hover{background:var(--blue)}
+.text-button{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.text-button:hover{background:var(--blue)}
+.task-counter{font-size:14px;color:var(--ink-soft);margin-bottom:8px}
+.retry-banner{background:var(--peach);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.retry-banner strong{display:block;margin-bottom:3px}
+.complete{text-align:left;padding:28px 20px;background:var(--mint)}
+.complete .big-score{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:12px 0}
+.assembly-note{font-size:14px;color:var(--ink-soft);margin-bottom:16px}
+.slots{display:grid;gap:8px;margin-bottom:20px}
+.slot{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:stretch;min-height:54px}
+.slot-label{display:flex;align-items:center;justify-content:center;background:var(--line);border-radius:12px;font-weight:700}
+.slot-empty,.slot-filled{width:100%;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;text-align:left;font-size:14px;line-height:1.45}
+.slot-empty{display:flex;align-items:center;color:var(--ink-soft)}
+.slot-filled{background:var(--lavender);border-style:solid;cursor:pointer;min-height:54px}
+.slot-filled:hover{background:var(--blue)}
+.card-bank{display:grid;gap:10px}
+.bank-card{width:100%;min-height:52px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;font-size:15px;line-height:1.5;transition:background .18s ease-out,transform .18s ease-out}
+.bank-card:hover:not(:disabled){background:var(--blue)}
+.bank-card:active:not(:disabled){transform:scale(.99)}
+.bank-card:disabled{opacity:.35;cursor:default}
+.bank-card.extra{background:var(--peach)}
+.write-area{width:100%;min-height:170px;resize:vertical;border:1px solid var(--ink-soft);border-radius:14px;background:var(--paper);color:var(--ink);padding:14px 16px;line-height:1.6}
+.char-count{text-align:right;color:var(--ink-soft);font-size:13px;margin-top:4px}
+.sample{background:var(--blue);border-radius:14px;padding:18px;margin-top:20px}
+.sample p:last-child{margin-bottom:0}
+.checklist{display:grid;gap:10px;margin-top:20px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:52px}
+.check-item:hover{background:var(--mint)}
+.check-item input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--ink)}
+.final-hero{background:var(--lavender);border-radius:var(--radius);padding:24px 20px;margin-bottom:20px}
+.final-score{font-size:clamp(44px,12vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1;margin:14px 0 8px}
+.review-date{background:var(--peach);border-radius:var(--radius);padding:20px;margin-top:20px}
+.review-date time{display:block;font-size:25px;font-weight:700;line-height:1.25;margin:8px 0}
+.small{font-size:13px;color:var(--ink-soft)}
+.footer{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+.footer details{margin-bottom:12px}
+.footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:700}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:12px;z-index:10;max-width:calc(100% - 32px);text-align:center}
+[hidden]{display:none!important}
+@media(min-width:700px){
+  .shell{padding:28px 28px 48px}.hero{grid-template-columns:minmax(0,1fr) 300px;padding:44px 0 32px}.panel{padding:28px}.level-button{font-size:14px}.options.two{grid-template-columns:1fr 1fr}.card-bank{grid-template-columns:1fr 1fr}.complete{padding:36px}.final-hero{padding:36px}
+}
+@media(min-width:980px){
+  .workspace{grid-template-columns:minmax(0,1fr) 290px}.workspace>.panel{min-width:0}.aside-sticky{position:sticky;top:20px}.hero{grid-template-columns:minmax(0,1fr) 320px}.task-text{font-size:19px}
+}
+@media(max-width:430px){
+  .topbar{align-items:flex-start}.brand span{max-width:170px}.brand-mark{width:40px;height:40px;flex-basis:40px}.top-actions{flex-direction:column;align-items:flex-end}.score-pill{font-size:13px;padding:6px 10px}.icon-button{font-size:13px;min-height:44px}.level-nav{gap:5px}.level-button{font-size:12px;padding:7px 3px}.panel{padding:18px 16px}.lab-head{display:block}.lab-number{margin-bottom:10px}.actions>*{width:100%}.progress-meta{font-size:12px}.formula{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">К заданию</a>
+<div class="shell">
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12M21 6v13L9.5 38.5A3.5 3.5 0 0 0 12.5 44h23a3.5 3.5 0 0 0 3-5.5L27 19V6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 32h18" stroke="currentColor" stroke-width="2.5"/><path d="M16 33c4 3 12-3 17 0l3 6a2 2 0 0 1-2 3H14a2 2 0 0 1-2-3z" fill="#BBE9F2"/></svg>
+    <div><strong>Про100 · лаборатория</strong><span>Комментарий без воды · К2 · ЕГЭ-2027</span></div>
+  </div>
+  <div class="top-actions">
+    <div class="score-pill" id="score" aria-live="polite">0 / 100</div>
+    <button class="icon-button" id="reset" type="button" title="Удалить сохранённый прогресс">Начать заново</button>
+  </div>
+</header>
+<section class="hero" aria-labelledby="page-title">
+  <div>
+    <p class="eyebrow">Задание 27 · тренировочная лаборатория</p>
+    <h1 id="page-title">Комментарий без воды</h1>
+    <p class="lead">Не пересказывайте, что произошло. Исследуйте, <strong>как пример помогает понять позицию автора</strong>.</p>
+    <div class="formula" aria-label="Формула работы"><span>пример</span><b>→</b><span>его смысл</span><b>→</b>позиция автора</div>
+  </div>
+  <aside class="exam-note"><strong>К2 — до 3 баллов на ЕГЭ</strong><p>2 примера + пояснение к каждому + смысловая связь + её пояснение. В тренажёре начисляются отдельные учебные баллы.</p></aside>
+</section>
+<nav aria-label="Уровни тренажёра"><ol class="level-nav" id="level-nav"></ol></nav>
+<div class="progress-wrap">
+  <div class="progress-meta"><span id="progress-label">Уровень 1 из 4</span><span id="progress-percent">0%</span></div>
+  <div class="progress-track" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+</div>
+<main id="app" tabindex="-1"></main>
+<footer class="footer">
+  <details><summary>Как соотносятся баллы и критерий К2?</summary><p>Максимум по К2 на ЕГЭ-2027 — 3 первичных балла. Для этого нужны два примера-иллюстрации с пояснением к каждому, указанная и пояснённая смысловая связь. 100 баллов в этой лаборатории — учебная игровая шкала, а не прогноз результата ЕГЭ.</p><p>Требования сверены с <a href="https://doc.fipi.ru/ege/demoversii-specifikacii-kodifikatory/2027/ru_11_2027.zip" target="_blank" rel="noopener">официальной демоверсией ЕГЭ-2027 ФИПИ</a>.</p></details>
+  <p>Прогресс и текст сохраняются в localStorage текущего браузера. Данные не синхронизируются между устройствами и удаляются при очистке данных сайта.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const LEVELS=[
+  {short:'Пересказ?',title:'Распознайте пересказ',subtitle:'Отличите цепочку событий от раскрытия смысла.',color:'blue'},
+  {short:'Связь',title:'Найдите смысловую связь',subtitle:'Назовите отношение между двумя примерами и раскройте его.',color:'lavender'},
+  {short:'Сборка',title:'Соберите комментарий',subtitle:'Выберите шесть нужных карточек и уберите лишние.',color:'mint'},
+  {short:'Свой ответ',title:'Напишите пояснение',subtitle:'Сформулируйте смысл примера, сравните с образцом и проверьте себя.',color:'peach'}
+];
+const SOURCE_HTML=`<details class="source"><summary>Открыть учебный текст и проблему</summary><div class="source-body">
+<p>(1) В субботу Миша впервые пришёл в школьную библиотеку не за книгой, а чтобы помочь разобрать старый фонд. (2) Сначала он молча перекладывал папки и думал, что эта работа скучная и никому не нужна. (3) Но вдруг среди пожелтевших открыток мальчик нашёл письмо выпускника, который благодарил библиотекаря за первую в жизни книгу. (4) Миша прочитал его вслух, и пожилая библиотекарь тихо сказала: «Вот видишь, иногда одна книга остаётся с человеком на всю жизнь». (5) После этих слов Миша стал работать внимательнее: подписывал карточки, советовал младшим ребятам книги. (6) Домой он ушёл позже всех, но пообещал вернуться через неделю. (7) Теперь он понимал: его труд может стать чьей-то встречей с новым миром.</p>
+<p><strong>Позиция автора:</strong> доброе дело не только приносит пользу другим, но и меняет самого человека: помогает ему почувствовать свою значимость и раскрыть лучшие качества.</p>
+<p class="problem"><strong>Проблема:</strong> как доброе дело влияет на человека?<br><span class="small">Текст создан специально для тренажёра; это не фрагмент демоверсии.</span></p>
+</div></details>`;
+const Q1=[
+ {text:'«Сначала Миша перекладывал папки, потом нашёл письмо, прочитал его вслух, подписывал карточки и ушёл домой позже всех».',answer:'retell',why:'Здесь перечислены события, но не объяснено, что они доказывают и как связаны с позицией автора.'},
+ {text:'«Находка письма важна: она помогает Мише увидеть, что работа библиотекаря способна изменить чью-то жизнь, поэтому его собственное отношение к делу становится осмысленным».',answer:'explain',why:'Есть не только событие, но и его смысл: показано, почему находка меняет отношение героя к труду.'},
+ {text:'«В предложениях 5–6 говорится, что мальчик подписывал карточки, советовал книги младшим и пообещал прийти снова».',answer:'retell',why:'Ссылка на предложения и краткое изложение ещё не делают фрагмент пояснением: вывод о значении поступков отсутствует.'},
+ {text:'«Обещание вернуться показывает внутреннюю перемену героя: добровольный труд перестал быть для него скучной обязанностью и стал способом быть полезным».',answer:'explain',why:'Пояснение раскрывает значение поступка и связывает его с изменением героя под влиянием доброго дела.'}
+];
+const Q2=[
+ {text:'Пример 1: Миша считает работу скучной (предложение 2). Пример 2: после работы он обещает вернуться (предложение 6). Какая связь между ними наиболее точна?',options:['Противопоставление: до и после внутренней перемены','Причина и следствие: письмо стало причиной находки','Перечисление однотипных действий'],correct:0,why:'Первый пример показывает исходное равнодушие, второй — возникший интерес. Автор противопоставляет два состояния героя.'},
+ {text:'Пример 1: Миша находит письмо выпускника (предложение 3). Пример 2: после этого он начинает работать внимательнее и советовать книги (предложение 5). Какая связь между ними?',options:['Противопоставление двух героев','Причина и следствие: находка и последующая перемена','Сравнение двух одинаковых поступков'],correct:1,why:'Находка письма — причина, а новое отношение Миши к работе — следствие. Именно так раскрывается влияние доброго дела.'},
+ {text:'Пример 1: Миша помогает разобрать библиотечный фонд. Пример 2: он советует младшим ребятам книги. Как соотносятся эти примеры?',options:['Дополнение: разные действия раскрывают включённость героя','Противопоставление: первый поступок добрый, второй — эгоистичный','Причина и следствие: разбор фонда заставляет читателей прийти'],correct:0,why:'Второй пример дополняет первый: перед нами разные проявления одного качества — желания быть полезным.'},
+ {text:'Выберите не просто название связи, а её полноценное пояснение для пары «равнодушие → обещание вернуться».',options:['«Эти примеры противопоставлены, и это помогает автору раскрыть проблему»','«Оба примера важны, потому что в них говорится о Мише»','«Примеры связаны противопоставлением: сопоставление первоначального равнодушия и желания вернуться показывает, как участие в добром деле меняет героя»'],correct:2,why:'В верном варианте назван тип связи и конкретно объяснено, что именно противопоставляется и какой вывод это помогает сделать.'}
+];
+const CARDS={
+ a:'В предложении 2 Миша сначала считает работу в библиотеке скучной и ненужной.',
+ b:'Эта оценка показывает, что в начале герой не видит смысла в добровольном труде и думает прежде всего о собственном удобстве.',
+ c:'Однако в предложениях 5–6 Миша уже внимательно подписывает карточки, советует книги младшим и обещает вернуться.',
+ d:'Теперь его поступки говорят об осознанном желании быть полезным: доброе дело меняет отношение героя к себе и окружающим.',
+ e:'Оба примера связаны отношением противопоставления.',
+ f:'Сопоставляя первоначальное равнодушие Миши с его последующей включённостью, автор показывает: участие в добром деле помогает человеку измениться и раскрыть лучшие качества.',
+ x:'В субботу Миша пришёл в библиотеку, перекладывал папки, нашёл письмо, прочитал его, а потом долго работал.',
+ y:'Я полностью согласен с автором и приведу собственный пример-аргумент из читательского опыта.',
+ z:'В тексте много интересных событий, которые автор очень образно и убедительно описывает.'
+};
+const CARD_ORDER=['a','x','b','c','y','d','e','z','f'];
+const CORRECT_ASSEMBLY=['a','b','c','d','e','f'];
+const SLOT_NAMES=['Пример 1','Пояснение 1','Пример 2','Пояснение 2','Название связи','Пояснение связи'];
+const CHECKS=[
+ 'Я объяснил(а), что раскрывает пример, а не просто назвал(а) событие.',
+ 'Я показал(а), как находка повлияла на мысли или поступки Миши.',
+ 'Я связал(а) пояснение с позицией автора о влиянии доброго дела.',
+ 'В моём ответе нет нового пересказа и пустых фраз вроде «это очень важно».'
+];
+const STORAGE_KEY='commentK2Pro100_v1';
+function freshRun(count){return{queue:Array.from({length:count},(_,i)=>i),pos:0,phase:'main',wrong:[],answered:false,selected:null};}
+function initialState(){return{level:0,unlocked:0,completed:[false,false,false,false],scores:[0,0,0,0],runs:[freshRun(Q1.length),freshRun(Q2.length),null,null],errorLevels:[false,false,false,false],totalErrors:0,l3:{selected:[],attempts:0,solved:false,feedback:''},l4:{text:'',sample:false,checks:[false,false,false,false]},finished:false};}
+function loadState(){
+ const base=initialState();
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!saved||!Array.isArray(saved.scores))return base;
+  const merged={...base,...saved};
+  merged.runs=[saved.runs?.[0]||freshRun(Q1.length),saved.runs?.[1]||freshRun(Q2.length),null,null];
+  merged.l3={...base.l3,...saved.l3}; merged.l4={...base.l4,...saved.l4};
+  return merged;
+ }catch(e){return base;}
+}
+let state=loadState();
+const app=document.getElementById('app');
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){/* Тренажёр продолжает работать без сохранения. */}}
+function totalScore(){return state.scores.reduce((a,b)=>a+b,0);}
+function esc(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,2600);}
+function focusTask(){requestAnimationFrame(()=>{const el=app.querySelector('h2');if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}});}
+function renderHeader(){
+ document.getElementById('score').textContent=`${totalScore()} / 100`;
+ document.getElementById('score').title='Учебные баллы тренажёра';
+ document.getElementById('level-nav').innerHTML=LEVELS.map((level,i)=>{
+  const locked=i>state.unlocked;
+  const cls=state.completed[i]?'done':'';
+  const current=i===state.level&&!state.finished?'aria-current="step"':'';
+  return `<li><button type="button" class="level-button ${cls}" data-action="go-level" data-level="${i}" ${locked?'disabled':''} ${current} aria-label="Уровень ${i+1}: ${level.short}${locked?', закрыт':''}">${i+1}. ${level.short}${state.completed[i]?' ✓':''}</button></li>`;
+ }).join('');
+ const done=state.finished?4:state.completed.filter(Boolean).length;
+ const pct=done*25;
+ document.getElementById('progress-label').textContent=state.finished?'Все 4 уровня пройдены':`Пройдено уровней: ${done} из 4`;
+ document.getElementById('progress-percent').textContent=`${pct}%`;
+ document.getElementById('progress-bar').style.width=`${pct}%`;
+ const progress=document.getElementById('progress');progress.setAttribute('aria-valuenow',pct);progress.setAttribute('aria-valuetext',`Пройдено ${done} из 4 уровней`);
+}
+function asideFor(level){
+ const content=[
+  ['Вопрос-фильтр','Что этот фрагмент доказывает? Если ответа нет и есть только события — перед нами пересказ.'],
+  ['Два действия','Сначала назовите логическое отношение. Затем объясните, что именно сопоставляется, дополняется или связывается как причина и следствие.'],
+  ['Шесть позиций','В этой сборке: пример → пояснение → пример → пояснение → название связи → её пояснение. Это тренировочный последовательный порядок, не единственная допустимая композиция.'],
+  ['Самопроверка','Образец нужен для сравнения, а не для автоматической оценки. Смысл может быть сформулирован другими словами.']
+  ][level];
+ return `<aside class="panel aside-sticky"><p class="eyebrow">Протокол опыта</p><h3>${content[0]}</h3><p>${content[1]}</p><p class="small">Ошибка — не итог: такое задание вернётся в отдельной серии повторения.</p></aside>`;
+}
+function levelIntro(level){
+ return `<div class="lab-head"><div><p class="eyebrow">Уровень ${level+1} из 4</p><h2>${LEVELS[level].title}</h2><p class="lead">${LEVELS[level].subtitle}</p></div><span class="lab-number">${LEVELS[level].short}</span></div>`;
+}
+function renderChoice(level){
+ if(state.completed[level])return renderLevelComplete(level);
+ const run=state.runs[level], questions=level===0?Q1:Q2;
+ const id=run.queue[run.pos],q=questions[id];
+ const retry=run.phase==='retry';
+ const correctValue=level===0?q.answer:String(q.correct);
+ const isCorrect=run.answered&&run.selected===correctValue;
+ const options=level===0?[{value:'retell',label:'Пересказ'},{value:'explain',label:'Пояснение'}]:q.options.map((label,i)=>({value:String(i),label}));
+ return `<div class="workspace"><section class="panel" aria-labelledby="task-title">
+ ${levelIntro(level)}
+ ${retry?`<div class="retry-banner"><strong>Серия повторения</strong>Здесь только задания, в которых была ошибка. Верный ответ теперь приносит 2 учебных балла.</div>`:''}
+ ${SOURCE_HTML}
+ <p class="task-counter">${retry?'Повтор':'Задание'} ${run.pos+1} из ${run.queue.length} · ${retry?'верный ответ — 2 учебных балла':'за верный ответ с первой попытки — 5 учебных баллов'}</p>
+ <h3 id="task-title">${level===0?'Что перед вами?':'Вопрос лаборатории'}</h3>
+ <p class="task-text">${q.text}</p>
+ ${level===0?'<div class="rule"><strong>Проверка без воды</strong>Можно ли после фрагмента ответить: «Какой вывод это помогает сделать?»</div>':''}
+ <div class="options ${level===0?'two':''}">${options.map(opt=>{
+  let cls='';if(run.answered&&opt.value===correctValue)cls='correct';else if(run.answered&&opt.value===run.selected)cls='wrong';
+  return `<button type="button" class="option ${cls}" data-action="answer" data-level="${level}" data-value="${opt.value}" ${run.answered?'disabled':''}>${opt.label}</button>`;
+ }).join('')}</div>
+ ${run.answered?`<div class="feedback ${isCorrect?'':'error'}" role="status"><strong>${isCorrect?(retry?'Ошибка отработана':'Верно'):'Нужен ещё один опыт'}</strong><p>${q.why}</p>${!isCorrect?'<p style="margin-top:8px">Задание добавлено в серию повторения.</p>':''}</div>
+ <div class="actions"><button type="button" class="primary next-task" data-action="next-task" data-level="${level}">${run.pos===run.queue.length-1?'Завершить серию':'Следующее задание'}</button></div>`:''}
+ </section>${asideFor(level)}</div>`;
+}
+function renderLevelComplete(level){
+ const last=level===3;
+ return `<div class="workspace"><section class="panel complete"><p class="eyebrow">Опыт завершён</p><h2>Уровень ${level+1} пройден</h2><div class="big-score">${state.scores[level]} учебных баллов</div><p>${level===0?'Теперь вы отличаете событие от его смысла.':level===1?'Вы назвали связь и объяснили, как она работает в тексте.':level===2?'Комментарий собран: шесть элементов работают на позицию автора, лишние удалены.':'Черновик, сравнение с образцом и самопроверка завершены.'}</p>
+ <div class="actions"><button type="button" class="primary" data-action="go-next" data-level="${level}">${last?'К итогам':'Перейти к уровню '+(level+2)}</button></div></section>${asideFor(level)}</div>`;
+}
+function renderAssembly(){
+ if(state.completed[2])return renderLevelComplete(2);
+ const l3=state.l3;
+ return `<div class="workspace"><section class="panel">${levelIntro(2)}${SOURCE_HTML}
+ <p class="assembly-note">Нажимайте карточки в нужном порядке. Выбранную карточку можно вернуть, нажав на неё в верхнем ряду. Нужны ровно 6 элементов; 3 карточки лишние. Верная сборка с первой попытки — 30 баллов, после исправлений — 15.</p>
+ <div class="slots" aria-label="Собранный комментарий">${SLOT_NAMES.map((name,i)=>{
+  const id=l3.selected[i];
+  return `<div class="slot"><span class="slot-label">${i+1}</span>${id?`<button type="button" class="slot-filled" data-action="remove-card" data-card="${id}" title="Вернуть карточку"><strong>${name}.</strong> ${CARDS[id]}</button>`:`<div class="slot-empty">${name}</div>`}</div>`;
+ }).join('')}</div>
+ <h3>Карточки-реактивы</h3><div class="card-bank">${CARD_ORDER.map(id=>`<button type="button" class="bank-card" data-action="add-card" data-card="${id}" ${l3.selected.includes(id)||l3.selected.length===6?'disabled':''}>${CARDS[id]}</button>`).join('')}</div>
+ ${l3.feedback?`<div class="feedback error" role="status"><strong>Проверьте состав</strong><p>${l3.feedback}</p></div>`:''}
+ <div class="actions"><button type="button" class="primary" data-action="check-assembly">Проверить сборку</button><button type="button" class="secondary" data-action="clear-assembly">Очистить</button></div>
+ </section>${asideFor(2)}</div>`;
+}
+function renderWriting(){
+ if(state.completed[3])return renderLevelComplete(3);
+ const l4=state.l4;
+ return `<div class="workspace"><section class="panel">${levelIntro(3)}${SOURCE_HTML}
+ <div class="rule"><strong>Пример-иллюстрация</strong>В предложении 3 Миша находит письмо выпускника, который благодарит библиотекаря за первую в жизни книгу.</div>
+ <h3>Ваш опыт</h3><p>Напишите 1–3 предложения: <strong>почему этот пример важен для понимания позиции автора?</strong> Не пересказывайте содержание письма.</p>
+ <label for="writing" class="small">Ваше пояснение</label>
+ <textarea class="write-area" id="writing" minlength="40" placeholder="Например: эта находка помогает герою понять…">${esc(l4.text)}</textarea><div class="char-count" id="char-count">${l4.text.trim().length} знаков · минимум 40</div>
+ ${!l4.sample?`<div class="actions"><button type="button" class="primary" data-action="show-sample" ${l4.text.trim().length<40?'disabled':''}>Показать образец</button></div>`:`
+ <div class="sample"><h3>Один из возможных образцов</h3><p>Эта находка помогает Мише понять, что работа библиотекаря имеет долгий человеческий смысл: одна книга способна повлиять на судьбу. Поэтому простой на первый взгляд труд начинает восприниматься героем как возможность приносить пользу.</p><p class="small">Это не единственный правильный вариант. Сравнивайте не слова, а логику: событие → его значение → позиция автора.</p></div>
+ <h3 style="margin-top:22px">Чек-лист самопроверки</h3><div class="checklist">${CHECKS.map((text,i)=>`<label class="check-item"><input type="checkbox" data-action="self-check" data-check="${i}" ${l4.checks[i]?'checked':''}><span>${text}</span></label>`).join('')}</div>
+ <p class="small" style="margin-top:12px">10 баллов начислено за собственный ответ, ещё 5 — за каждый подтверждённый пункт самопроверки. Это ваша самооценка, не автоматическая проверка.</p>
+ <div class="actions"><button type="button" class="secondary" data-action="edit-writing">Доработать ответ</button><button type="button" class="primary" data-action="finish">Завершить тренажёр</button></div>`}
+ </section>${asideFor(3)}</div>`;
+}
+function reviewDate(){const d=new Date();d.setDate(d.getDate()+3);return d;}
+function formatDate(d){return new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(d);}
+function reminderText(){const levels=state.errorLevels.map((v,i)=>v?i+1:null).filter(Boolean);return `Повторение «Комментарий без воды. К2» — ${formatDate(reviewDate())}. ${levels.length?`Повторить уровни: ${levels.join(', ')}.`:'Повторить четвёртый уровень: написать новое пояснение и сверить с чек-листом.'}`;}
+function renderFinal(){
+ const errors=state.errorLevels.map((v,i)=>v?i+1:null).filter(Boolean);
+ return `<section aria-labelledby="final-title"><div class="final-hero"><p class="eyebrow">Лабораторный отчёт</p><h2 id="final-title">Комментарий собран без воды</h2><div class="final-score">${totalScore()} / 100</div><p>Это учебные баллы тренажёра. Экзаменационный максимум по К2 — 3 первичных балла.</p></div>
+ <div class="workspace"><section class="panel"><h3>Что вы умеете после четырёх опытов</h3><div class="options"><div class="rule"><strong>1. Фильтровать</strong>Отличать пересказ события от объяснения его смысла.</div><div class="rule"><strong>2. Связывать</strong>Называть отношение между примерами и конкретно его раскрывать.</div><div class="rule"><strong>3. Собирать</strong>Работать с шестью элементами комментария и отсекать лишнее.</div><div class="rule"><strong>4. Писать</strong>Самостоятельно строить пояснение и проверять его по чек-листу.</div></div>
+ ${errors.length?`<p style="margin-top:20px"><strong>Для закрепления отмечены уровни ${errors.join(', ')}:</strong> в них были ошибки. Во время прохождения эти задания уже возвращались в серию повторения.</p>`:'<p style="margin-top:20px"><strong>Все задания решены без ошибок.</strong> Для закрепления через три дня полезно ещё раз написать пояснение к новому примеру.</p>'}
+ <div class="actions">${errors.length?'<button type="button" class="secondary" data-action="repeat-errors">Повторить уровни с ошибками</button>':''}<button type="button" class="primary" data-action="copy-reminder">Скопировать напоминание</button></div>
+ </section><aside class="panel aside-sticky"><h3>Формула перед экзаменом</h3><p>Пример 1 + пояснение.<br>Пример 2 + пояснение.<br>Связь + её пояснение.</p><p class="small">Не «что произошло?», а «что это доказывает и как помогает понять автора?»</p></aside></div>
+ <div class="review-date"><p class="eyebrow">Интервальное повторение</p><strong>Вернитесь к тренажёру через 3 дня</strong><time datetime="${reviewDate().toISOString().slice(0,10)}">${formatDate(reviewDate())}</time><p>Короткое повторение поможет не просто узнать правило, а снова применить его самостоятельно.</p></div></section>`;
+}
+function render(){renderHeader();if(state.finished)app.innerHTML=renderFinal();else if(state.level===0||state.level===1)app.innerHTML=renderChoice(state.level);else if(state.level===2)app.innerHTML=renderAssembly();else app.innerHTML=renderWriting();save();}
+function answer(level,value){
+ const run=state.runs[level];if(run.answered)return;
+ const q=(level===0?Q1:Q2)[run.queue[run.pos]],correct=level===0?q.answer:String(q.correct);
+ run.selected=value;run.answered=true;
+ if(value===correct){state.scores[level]+=run.phase==='main'?5:2;run.wrong=run.wrong.filter(id=>id!==run.queue[run.pos]);}
+ else{const id=run.queue[run.pos];if(!run.wrong.includes(id))run.wrong.push(id);state.totalErrors++;state.errorLevels[level]=true;}
+ render();requestAnimationFrame(()=>app.querySelector('.next-task')?.focus());
+}
+function nextTask(level){
+ const run=state.runs[level];run.pos++;run.answered=false;run.selected=null;
+ if(run.pos>=run.queue.length){
+  if(run.wrong.length){run.queue=[...run.wrong];run.wrong=[];run.pos=0;run.phase='retry';toast('Начинается повтор только ошибочных заданий');}
+  else{state.completed[level]=true;state.unlocked=Math.max(state.unlocked,Math.min(3,level+1));}
+ }
+ render();focusTask();
+}
+function checkAssembly(){
+ const selected=state.l3.selected;
+ if(selected.length!==6){state.l3.feedback=`Сейчас выбрано карточек: ${selected.length}. Для полной сборки нужно 6.`;render();return;}
+ const exact=selected.every((id,i)=>id===CORRECT_ASSEMBLY[i]);
+ if(exact){state.l3.solved=true;state.l3.feedback='';state.scores[2]=state.l3.attempts===0?30:15;state.completed[2]=true;state.unlocked=3;render();focusTask();return;}
+ state.l3.attempts++;state.totalErrors++;state.errorLevels[2]=true;
+ const extras=selected.filter(id=>!CORRECT_ASSEMBLY.includes(id));
+ const missing=CORRECT_ASSEMBLY.filter(id=>!selected.includes(id));
+ if(extras.length)state.l3.feedback=`Есть лишние элементы: ${extras.map(id=>'«'+CARDS[id]+'»').join('; ')}. Верните их в банк и найдите недостающие части.`;
+ else if(missing.length)state.l3.feedback='Не хватает обязательных элементов: проверьте, есть ли оба примера, оба пояснения и две части смысловой связи.';
+ else state.l3.feedback='Все шесть элементов верные, но порядок пока нарушен. Для этой тренировки соберите последовательно: пример и пояснение, второй пример и пояснение, затем связь и её раскрытие.';
+ render();
+}
+function updateWritingScore(){state.scores[3]=10+state.l4.checks.filter(Boolean).length*5;renderHeader();save();}
+app.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');if(!button)return;
+ const action=button.dataset.action;
+ if(action==='go-level'){state.level=Number(button.dataset.level);state.finished=false;render();focusTask();}
+ if(action==='answer')answer(Number(button.dataset.level),button.dataset.value);
+ if(action==='next-task')nextTask(Number(button.dataset.level));
+ if(action==='go-next'){const level=Number(button.dataset.level);if(level===3){state.finished=true;}else state.level=level+1;render();focusTask();}
+ if(action==='add-card'){if(state.l3.selected.length<6){state.l3.selected.push(button.dataset.card);state.l3.feedback='';render();requestAnimationFrame(()=>app.querySelector('.bank-card:not(:disabled)')?.focus());}}
+ if(action==='remove-card'){state.l3.selected=state.l3.selected.filter(id=>id!==button.dataset.card);state.l3.feedback='';render();}
+ if(action==='clear-assembly'){state.l3.selected=[];state.l3.feedback='';render();focusTask();}
+ if(action==='check-assembly')checkAssembly();
+ if(action==='show-sample'&&state.l4.text.trim().length>=40){state.l4.sample=true;updateWritingScore();render();focusTask();}
+ if(action==='edit-writing'){state.l4.sample=false;state.l4.checks=[false,false,false,false];state.scores[3]=10;render();requestAnimationFrame(()=>document.getElementById('writing')?.focus());}
+ if(action==='finish'){state.completed[3]=true;state.finished=true;render();focusTask();window.scrollTo({top:0,behavior:'smooth'});}
+ if(action==='repeat-errors'){
+  const targets=state.errorLevels.map((v,i)=>v?i:null).filter(v=>v!==null);
+  targets.forEach(i=>{state.completed[i]=false;state.scores[i]=0;state.errorLevels[i]=false;if(i<2)state.runs[i]=freshRun(i===0?Q1.length:Q2.length);if(i===2)state.l3={selected:[],attempts:0,solved:false,feedback:''};});
+  state.level=targets[0];state.finished=false;render();focusTask();window.scrollTo({top:0,behavior:'smooth'});
+ }
+ if(action==='copy-reminder')copyReminder();
+});
+app.addEventListener('input',event=>{
+ if(event.target.id==='writing'){
+  state.l4.text=event.target.value;save();
+  document.getElementById('char-count').textContent=`${state.l4.text.trim().length} знаков · минимум 40`;
+  const btn=app.querySelector('[data-action="show-sample"]');if(btn)btn.disabled=state.l4.text.trim().length<40;
+ }
+});
+app.addEventListener('change',event=>{
+ if(event.target.dataset.action==='self-check'){state.l4.checks[Number(event.target.dataset.check)]=event.target.checked;updateWritingScore();}
+});
+async function copyReminder(){
+ const text=reminderText();
+ try{await navigator.clipboard.writeText(text);toast('Напоминание скопировано');}
+ catch(e){
+  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+  const ok=document.execCommand('copy');area.remove();toast(ok?'Напоминание скопировано':'Не удалось скопировать. Запишите дату: '+formatDate(reviewDate()));
+ }
+}
+document.getElementById('reset').addEventListener('click',()=>{
+ if(window.confirm('Удалить прогресс, учебные баллы и черновик пояснения?')){localStorage.removeItem(STORAGE_KEY);state=initialState();render();focusTask();toast('Тренажёр сброшен');}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Лаборатория сжатого изложения Про100 — интерактивный тренажёр подготовки к ОГЭ по русскому языку (задание 1). «Николаева ПроОГЭ/ЕГЭ Про100».">
+<title>Лаборатория сжатого изложения Про100 — выпуск 4 (ОГЭ, задание 1)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2A4A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 3h5'/%3E%3Cpath d='M10.5 3v5.2L5 17.5A2.3 2.3 0 0 0 7.1 21h9.8a2.3 2.3 0 0 0 2.1-3.5L13.5 8.2V3' fill='%23BBE9F2'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   Лаборатория сжатого изложения Про100
+   Стиль: Cozy Whimsical 3D · кремовый фон · пастель · тёмно-синий
+   ============================================================ */
+:root{
+  --cream:#FAF3E6;
+  --paper:#FFFCF4;
+  --ink:#1B2A4A;
+  --ink-soft:#3D4E78;
+  --ink-mute:#5A6A94;
+  --blue:#BBE9F2;
+  --blue-deep:#8ED2E3;
+  --mint:#C9E7B5;
+  --mint-deep:#9BD39A;
+  --lav:#DCD3F2;
+  --lav-deep:#BAAAD7;
+  --peach:#FFC9A3;
+  --peach-deep:#FFB583;
+  --pink:#FFD3E0;
+  --yellow:#FFED9B;
+  --ok:#2F7D4F;
+  --ok-bg:#DDF0D8;
+  --bad:#B6433A;
+  --bad-bg:#FBE3DC;
+  --warn:#9A6B1E;
+  --warn-bg:#FFF0CE;
+  --radius-lg:24px;
+  --radius-md:18px;
+  --radius-sm:12px;
+  --border:2.5px solid var(--ink);
+  --shadow:0 5px 0 var(--ink);
+  --shadow-soft:0 4px 0 rgba(27,42,74,.18);
+  --font-display:"Arial Rounded MT Bold","Helvetica Rounded","Nunito",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-body:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+/* Декоративные пастельные пятна фона */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-blobs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.bg-blobs i:nth-child(1){width:340px;height:340px;background:var(--blue);top:-110px;left:-90px}
+.bg-blobs i:nth-child(2){width:280px;height:280px;background:var(--lav);top:20%;right:-120px}
+.bg-blobs i:nth-child(3){width:300px;height:300px;background:var(--peach);bottom:-120px;left:12%}
+.bg-blobs i:nth-child(4){width:220px;height:220px;background:var(--mint);bottom:8%;right:8%}
+
+.app{max-width:920px;margin:0 auto;padding:0 16px 64px}
+
+/* ---------- Шапка ---------- */
+.topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 0 10px;flex-wrap:wrap;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:800;font-size:1.05rem;
+  color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:none;
+  padding:4px;border-radius:10px;
+}
+.brand svg{width:34px;height:34px;flex:none}
+.brand:focus-visible,.btn:focus-visible,.frag:focus-visible,.opt:focus-visible,.station-card:focus-visible,a:focus-visible,.mode-btn:focus-visible,.step-dot:focus-visible{
+  outline:3px solid var(--blue-deep);outline-offset:2px;
+}
+.topbar-progress{flex:1;min-width:160px}
+.progressbar{
+  height:16px;background:var(--paper);border:var(--border);border-radius:999px;
+  overflow:hidden;position:relative;
+}
+.progressbar-fill{
+  height:100%;background:linear-gradient(90deg,var(--mint-deep),var(--blue-deep));
+  width:0%;transition:width .4s cubic-bezier(.215,.61,.355,1);border-radius:999px;
+}
+.progressbar-label{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:700;color:var(--ink);letter-spacing:.02em;
+}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+
+/* ---------- Кнопки ---------- */
+.btn{
+  font-family:var(--font-display);font-weight:700;font-size:.98rem;
+  color:var(--ink);background:var(--paper);
+  border:var(--border);border-radius:999px;
+  padding:12px 22px;cursor:pointer;
+  box-shadow:0 4px 0 var(--ink);
+  display:inline-flex;align-items:center;gap:9px;
+  transition:transform .15s cubic-bezier(.215,.61,.355,1),box-shadow .15s,background .15s;
+  text-decoration:none;user-select:none;line-height:1.2;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--ink)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-primary{background:var(--yellow)}
+.btn-primary:hover{background:#FFF3B8}
+.btn-mint{background:var(--mint)}
+.btn-blue{background:var(--blue)}
+.btn-peach{background:var(--peach)}
+.btn-lav{background:var(--lav)}
+.btn-ghost{background:transparent;box-shadow:none}
+.btn-ghost:hover{transform:none;box-shadow:none;background:rgba(27,42,74,.06)}
+.btn-small{padding:9px 16px;font-size:.88rem;box-shadow:0 3px 0 var(--ink)}
+.btn-small:hover{box-shadow:0 5px 0 var(--ink)}
+.btn-block{width:100%;justify-content:center}
+
+/* ---------- Экраны ---------- */
+.screen{display:none}
+.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.screen.active{animation:screenIn .28s cubic-bezier(.215,.61,.355,1)}
+
+/* ---------- Главная: герой ---------- */
+.hero{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:34px 28px 30px;margin-top:10px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;
+  background:var(--lav);border:var(--border);border-radius:44% 56% 52% 48%/48% 44% 56% 52%;
+  transform:rotate(12deg);
+}
+.hero::before{
+  content:"";position:absolute;right:86px;bottom:-58px;width:120px;height:120px;
+  background:var(--blue);border:var(--border);border-radius:52% 48% 44% 56%/56% 52% 48% 44%;
+  transform:rotate(-8deg);
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--peach);border:var(--border);border-radius:999px;
+  font-family:var(--font-display);font-weight:700;font-size:.8rem;
+  padding:6px 14px;box-shadow:0 3px 0 var(--ink);margin-bottom:16px;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.14;letter-spacing:-.02em;
+  margin-bottom:12px;position:relative;z-index:1;max-width:16em;
+}
+.hero h1 .hl{
+  background:linear-gradient(transparent 62%,var(--mint) 62%);
+  padding:0 .08em;border-radius:4px;
+}
+.hero p{max-width:38em;color:var(--ink-soft);position:relative;z-index:1;font-size:1.02rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+
+/* ---------- Переключатель режимов ---------- */
+.mode-box{
+  margin-top:20px;background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);padding:18px 20px;
+}
+.mode-box h2{
+  font-family:var(--font-display);font-weight:800;font-size:1.02rem;margin-bottom:10px;
+  display:flex;align-items:center;gap:9px;
+}
+.mode-box h2 svg{width:22px;height:22px}
+.mode-switch{display:flex;gap:10px;flex-wrap:wrap}
+.mode-btn{
+  flex:1;min-width:220px;text-align:left;background:var(--cream);
+  border:var(--border);border-radius:var(--radius-md);padding:12px 15px;cursor:pointer;
+  font:inherit;color:var(--ink);box-shadow:0 3px 0 var(--ink);
+  transition:transform .14s,background .14s,box-shadow .14s;
+}
+.mode-btn:hover{transform:translateY(-2px)}
+.mode-btn b{display:block;font-family:var(--font-display);font-size:.95rem;margin-bottom:3px}
+.mode-btn span{font-size:.82rem;color:var(--ink-soft);line-height:1.4}
+.mode-btn.active{background:var(--yellow)}
+.mode-btn.active.m-exam{background:var(--lav)}
+
+/* ---------- Памятка ФИПИ ---------- */
+.fipi-note{
+  margin-top:20px;background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);padding:20px 22px;
+}
+.fipi-note h2{
+  font-family:var(--font-display);font-weight:800;font-size:1.05rem;margin-bottom:10px;
+  display:flex;align-items:center;gap:9px;
+}
+.fipi-note h2 svg{width:22px;height:22px}
+.fipi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fipi-item{
+  border:2px solid var(--ink);border-radius:var(--radius-md);padding:12px 14px;
+  font-size:.9rem;line-height:1.45;background:var(--cream);
+}
+.fipi-item b{display:block;font-family:var(--font-display);font-size:.82rem;letter-spacing:.03em;margin-bottom:3px}
+.fipi-item--blue{background:var(--blue)}
+.fipi-item--mint{background:var(--mint)}
+.fipi-item--lav{background:var(--lav)}
+.fipi-item--peach{background:var(--peach)}
+
+/* ---------- Карта станций ---------- */
+.section-title{
+  font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;
+  margin:34px 0 6px;display:flex;align-items:center;gap:10px;
+}
+.section-title svg{width:26px;height:26px}
+.section-sub{color:var(--ink-mute);font-size:.94rem;margin-bottom:18px;max-width:44em}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.station-card{
+  text-align:left;background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:18px 18px 16px;cursor:pointer;
+  transition:transform .16s cubic-bezier(.215,.61,.355,1),box-shadow .16s;
+  position:relative;font-family:var(--font-body);color:var(--ink);
+  display:flex;flex-direction:column;gap:10px;min-height:150px;
+}
+.station-card:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 8px 0 var(--ink)}
+.station-card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.station-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.station-icon{
+  width:48px;height:48px;border:var(--border);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:0 3px 0 var(--ink);
+}
+.station-icon svg{width:26px;height:26px}
+.station-badge{
+  font-family:var(--font-display);font-weight:700;font-size:.74rem;
+  border:2px solid var(--ink);border-radius:999px;padding:3px 11px;background:var(--paper);
+}
+.station-badge.done{background:var(--mint)}
+.station-card h3{font-family:var(--font-display);font-weight:800;font-size:1.06rem;line-height:1.25}
+.station-card p{font-size:.85rem;color:var(--ink-soft);line-height:1.45;flex:1}
+.station-meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--ink-mute)}
+.station-meta .arrow{font-family:var(--font-display);color:var(--ink)}
+
+/* ---------- Подвал ---------- */
+.footer{
+  margin-top:44px;text-align:center;color:var(--ink-mute);font-size:.85rem;
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+}
+.footer .sign{
+  font-family:var(--font-display);font-weight:800;color:var(--ink);
+  background:var(--paper);border:var(--border);border-radius:999px;
+  padding:8px 20px;box-shadow:var(--shadow-soft);
+}
+
+/* ---------- Экран станции ---------- */
+.station-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.station-head .station-icon{width:56px;height:56px;border-radius:18px}
+.station-head-text h2{font-family:var(--font-display);font-weight:800;font-size:1.45rem;letter-spacing:-.01em;line-height:1.2}
+.station-head-text p{color:var(--ink-mute);font-size:.9rem}
+.steps-dots{display:flex;gap:7px;margin:16px 0 4px;flex-wrap:wrap;align-items:center}
+.step-dot{
+  width:34px;height:34px;border-radius:12px;border:2px solid var(--ink);
+  background:var(--paper);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer;
+  transition:transform .14s,background .14s;padding:0;
+}
+.step-dot:hover{transform:translateY(-2px)}
+.step-dot.current{background:var(--yellow)}
+.step-dot.ok{background:var(--mint)}
+.step-dot.err{background:var(--pink)}
+.steps-label{font-size:.78rem;color:var(--ink-mute);font-weight:700;margin-left:6px}
+
+/* Теория */
+.theory{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);margin:14px 0 18px;overflow:hidden;
+}
+.theory summary{
+  list-style:none;cursor:pointer;padding:15px 20px;
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:800;font-size:1rem;
+  user-select:none;
+}
+.theory summary::-webkit-details-marker{display:none}
+.theory summary svg{width:22px;height:22px;flex:none}
+.theory summary .hint{margin-left:auto;font-family:var(--font-body);font-weight:700;font-size:.75rem;color:var(--ink-mute)}
+.theory-body{padding:0 20px 18px;border-top:2px dashed rgba(27,42,74,.25)}
+.theory-body ul{margin:12px 0 0 20px;display:flex;flex-direction:column;gap:7px;font-size:.94rem}
+.theory-example{
+  margin-top:14px;border:2px solid var(--ink);border-radius:var(--radius-md);overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.theory-example div{padding:12px 14px;font-size:.88rem;line-height:1.5}
+.theory-example div:first-child{background:var(--bad-bg);border-right:2px solid var(--ink)}
+.theory-example div:last-child{background:var(--ok-bg)}
+.theory-example b{display:block;font-family:var(--font-display);font-size:.74rem;letter-spacing:.05em;margin-bottom:4px}
+
+/* Карточка задания */
+.task-card{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:24px 22px;margin-top:16px;
+}
+.task-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  border:2px solid var(--ink);border-radius:999px;padding:4px 13px;
+  font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.03em;
+  margin-bottom:14px;background:var(--lav);
+}
+.task-tag svg{width:15px;height:15px}
+.task-title{font-family:var(--font-display);font-weight:800;font-size:1.18rem;line-height:1.35;margin-bottom:8px}
+.task-instr{font-size:.94rem;color:var(--ink-soft);margin-bottom:16px}
+.task-instr b{color:var(--ink)}
+
+.src-text{
+  background:var(--cream);border:2px solid var(--ink);border-radius:var(--radius-md);
+  padding:16px 18px;font-size:1.02rem;line-height:1.75;margin-bottom:16px;
+}
+.src-text .lbl{
+  display:block;font-family:var(--font-display);font-weight:700;font-size:.72rem;
+  letter-spacing:.06em;color:var(--ink-mute);margin-bottom:8px;text-transform:uppercase;
+}
+.src-text p+p{margin-top:10px}
+
+/* Фрагменты (классификация / удаление) */
+.frags{line-height:2.15;font-size:1.04rem}
+.frag{
+  display:inline;font:inherit;color:inherit;
+  background:none;border:none;border-bottom:3px solid transparent;
+  border-radius:8px;padding:2px 3px;margin:0 1px;cursor:pointer;
+  transition:background .14s,transform .14s;
+}
+.frag:hover{background:rgba(27,42,74,.08)}
+.frag.sel-main{background:var(--mint);box-shadow:0 2px 0 var(--ink);border-radius:8px}
+.frag.sel-del{background:var(--pink);text-decoration:line-through;text-decoration-thickness:2.5px;box-shadow:0 2px 0 var(--ink)}
+.frag.ok-final{background:var(--mint);border-radius:8px}
+.frag.bad-final{background:var(--bad-bg);border-radius:8px}
+.frag.miss-final{background:var(--warn-bg);border-radius:8px}
+.frag:disabled{cursor:default}
+.frags-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-mute);margin-top:12px}
+.frags-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-swatch{width:16px;height:16px;border:2px solid var(--ink);border-radius:5px;display:inline-block}
+
+/* Варианты ответа */
+.opts{display:flex;flex-direction:column;gap:11px;margin-bottom:6px}
+.opt{
+  text-align:left;background:var(--paper);border:var(--border);border-radius:var(--radius-md);
+  box-shadow:0 3px 0 var(--ink);padding:14px 16px;cursor:pointer;
+  font:inherit;color:inherit;line-height:1.5;
+  transition:transform .14s,background .14s,box-shadow .14s;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.opt:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink);background:#FFFDF2}
+.opt .letter{
+  flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:.85rem;background:var(--blue);
+}
+.opt.picked{background:var(--yellow)}
+.opt.correct{background:var(--ok-bg)}
+.opt.correct .letter{background:var(--mint)}
+.opt.wrong{background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--pink)}
+.opt:disabled{cursor:default;transform:none}
+.opt-explain{
+  font-size:.85rem;color:var(--ink-soft);margin-top:6px;line-height:1.5;
+  border-top:1px dashed rgba(27,42,74,.3);padding-top:8px;width:100%;
+}
+.opt-inner{flex:1}
+
+/* Микротемы (сопоставление) */
+.micro-block{margin-bottom:18px}
+.micro-block .src-text{margin-bottom:10px}
+.micro-block .opts .opt{padding:10px 14px;font-size:.93rem}
+
+/* Баллы ИК */
+.grade-row{margin-bottom:16px}
+.grade-row h4{font-family:var(--font-display);font-size:.95rem;margin-bottom:8px}
+.grade-row h4 span{color:var(--ink-mute);font-family:var(--font-body);font-weight:400;font-size:.83rem}
+.grade-btns{display:flex;gap:9px}
+.grade-btn{
+  width:56px;height:48px;border:var(--border);border-radius:var(--radius-sm);
+  background:var(--paper);font-family:var(--font-display);font-weight:800;font-size:1.1rem;
+  cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .13s,background .13s;color:var(--ink);
+}
+.grade-btn:hover{transform:translateY(-2px);background:var(--yellow)}
+.grade-btn.picked{background:var(--yellow)}
+.grade-btn.correct{background:var(--mint)}
+.grade-btn.wrong{background:var(--pink)}
+
+/* Свободное письмо */
+.write-area{width:100%;min-height:150px;border:var(--border);border-radius:var(--radius-md);
+  padding:14px 16px;font:inherit;font-size:1rem;line-height:1.7;resize:vertical;
+  background:var(--paper);color:var(--ink);}
+.write-area:focus{outline:3px solid var(--blue-deep);outline-offset:1px}
+.word-counter{
+  display:flex;align-items:center;gap:10px;margin:10px 0 4px;
+  font-family:var(--font-display);font-weight:700;font-size:.92rem;
+}
+.word-counter .count{
+  border:2px solid var(--ink);border-radius:999px;padding:3px 14px;background:var(--paper);
+}
+.word-counter .count.enough{background:var(--mint)}
+.word-counter .count.few{background:var(--warn-bg)}
+.word-counter .hint{font-family:var(--font-body);font-weight:400;font-size:.8rem;color:var(--ink-mute)}
+.checklist{display:flex;flex-direction:column;gap:9px;margin:16px 0}
+.check-item{
+  display:flex;gap:11px;align-items:flex-start;cursor:pointer;
+  border:2px solid var(--ink);border-radius:var(--radius-md);padding:11px 14px;
+  background:var(--paper);transition:background .14s;font-size:.93rem;line-height:1.45;
+}
+.check-item:hover{background:#FFFDF2}
+.check-item input{width:20px;height:20px;accent-color:var(--ok);margin-top:2px;flex:none;cursor:pointer}
+.check-item.checked{background:var(--ok-bg)}
+.samples{margin-top:16px;display:none}
+.samples.open{display:block}
+.sample{
+  border:2px solid var(--ink);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:12px;
+  background:var(--mint);font-size:.95rem;line-height:1.65;
+}
+.sample:nth-child(2){background:var(--blue)}
+.sample:nth-child(3){background:var(--lav)}
+.sample b{font-family:var(--font-display);font-size:.78rem;letter-spacing:.04em;display:block;margin-bottom:5px}
+.sample .tech{margin-top:8px;font-size:.83rem;color:var(--ink-soft);border-top:1px dashed rgba(27,42,74,.35);padding-top:7px}
+
+/* Обратная связь */
+.feedback{border:var(--border);border-radius:var(--radius-md);padding:16px 18px;margin-top:18px;display:none}
+.feedback.show{display:block;animation:screenIn .25s cubic-bezier(.215,.61,.355,1)}
+.feedback.ok{background:var(--ok-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback.neutral{background:var(--warn-bg)}
+.feedback h4{font-family:var(--font-display);font-weight:800;font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.feedback h4 svg{width:20px;height:20px}
+.feedback p{font-size:.93rem;line-height:1.55}
+.feedback ul{margin:8px 0 0 20px;font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.task-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px}
+
+/* Эталон микротем в практикуме */
+.answer-block{
+  display:none;margin-top:16px;border:2px solid var(--ink);border-radius:var(--radius-md);
+  padding:14px 16px;background:var(--blue);font-size:.93rem;line-height:1.6;
+}
+.answer-block.open{display:block}
+.answer-block b{font-family:var(--font-display);font-size:.8rem;letter-spacing:.04em;display:block;margin-bottom:6px}
+.answer-block ol{margin-left:20px;display:flex;flex-direction:column;gap:5px}
+
+/* ---------- Карта навыков ---------- */
+.results-hero{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:30px 26px;margin-top:10px;text-align:center;
+}
+.results-hero h1{font-family:var(--font-display);font-weight:800;font-size:1.7rem;letter-spacing:-.01em;margin-bottom:8px}
+.results-hero p{color:var(--ink-soft);max-width:36em;margin:0 auto}
+.skill-list{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.skill-row{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-md);
+  box-shadow:var(--shadow-soft);padding:15px 18px;
+}
+.skill-row .skill-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.skill-row .skill-name{font-family:var(--font-display);font-weight:800;font-size:.98rem}
+.skill-row .skill-pct{font-family:var(--font-display);font-weight:800;font-size:.95rem}
+.skill-bar{height:14px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
+.skill-bar i{display:block;height:100%;border-radius:999px;transition:width .5s cubic-bezier(.215,.61,.355,1)}
+.skill-tip{font-size:.83rem;color:var(--ink-mute);margin-top:7px}
+.overall{
+  margin-top:22px;border:var(--border);border-radius:var(--radius-lg);padding:20px 22px;
+  background:var(--yellow);box-shadow:var(--shadow);
+}
+.overall h3{font-family:var(--font-display);font-weight:800;font-size:1.15rem;margin-bottom:8px}
+.overall p{font-size:.95rem;line-height:1.6}
+
+/* Модальное окно подтверждения */
+.modal-back{
+  position:fixed;inset:0;background:rgba(27,42,74,.45);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-back.show{display:flex}
+.modal{
+  background:var(--paper);border:var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);padding:26px 24px;max-width:420px;width:100%;
+}
+.modal h3{font-family:var(--font-display);font-weight:800;font-size:1.15rem;margin-bottom:10px}
+.modal p{font-size:.93rem;color:var(--ink-soft);margin-bottom:20px}
+.modal .task-actions{margin-top:0}
+
+/* Тост */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 22px;
+  font-family:var(--font-display);font-weight:700;font-size:.88rem;z-index:60;
+  transition:transform .25s cubic-bezier(.215,.61,.355,1);pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- Адаптивность ---------- */
+@media (max-width:640px){
+  body{font-size:15px}
+  .app{padding:0 12px 48px}
+  .hero{padding:24px 18px 22px}
+  .hero::after{width:110px;height:110px;right:-40px;top:-40px}
+  .hero::before{display:none}
+  .task-card{padding:18px 15px}
+  .theory-example{grid-template-columns:1fr}
+  .theory-example div:first-child{border-right:none;border-bottom:2px solid var(--ink)}
+  .stations{grid-template-columns:1fr}
+  .topbar{gap:8px}
+  .brand span.brand-text{display:none}
+  .btn{padding:11px 18px;font-size:.92rem}
+  .frags{line-height:2.3}
+  .step-dot{width:31px;height:31px}
+  .station-head-text h2{font-size:1.2rem}
+  .mode-btn{min-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+
+/* Версия 2: узкие экраны */
+@media (max-width:380px){.topbar-progress{min-width:110px}.mode-btn{min-width:0;flex-basis:100%}.topbar-actions{width:100%}.btn{max-width:100%;white-space:normal}.src-text,.opt-inner,.frag{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="app">
+
+  <!-- Шапка -->
+  <header class="topbar">
+    <button class="brand" id="brandHome" type="button" aria-label="На главную">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.5 3h5" fill="none"/><path d="M10.5 3v5.2L5 17.5A2.3 2.3 0 0 0 7.1 21h9.8a2.3 2.3 0 0 0 2.1-3.5L13.5 8.2V3" fill="#BBE9F2"/>
+        <circle cx="10" cy="15.5" r="1" fill="#1B2A4A" stroke="none"/><circle cx="14" cy="17.5" r=".8" fill="#1B2A4A" stroke="none"/>
+      </svg>
+      <span class="brand-text">Лаборатория сжатого изложения Про100</span>
+    </button>
+    <div class="topbar-progress" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+      <div class="progressbar">
+        <div class="progressbar-fill" id="progressFill"></div>
+        <div class="progressbar-label" id="progressLabel">0%</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-small btn-ghost" id="btnResetGlobal" type="button">Начать заново</button>
+      <button class="btn btn-small btn-lav" id="btnSkillMap" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="#DCD3F2"/><path d="M9 4v14M15 6v14"/></svg>
+        Карта навыков
+      </button>
+    </div>
+  </header>
+
+  <!-- Экран: главная -->
+  <main class="screen active" id="screen-home">
+    <section class="hero">
+      <span class="hero-kicker">Тренажёр для ОГЭ · Задание 1 · Выпуск 4 · Тексты 16–20</span>
+      <h1>Лаборатория <span class="hl">сжатого изложения</span> Про100</h1>
+      <p>Пять исходных текстов из сборника изложений для ОГЭ: о любви и взаимопонимании, неуверенности в себе, природе искусства, условиях дружбы и детях войны. Семь станций — от поиска микротем до полного изложения и экспертной оценки. 35 основных заданий и 5 заданий «Стань экспертом».</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btnStart" type="button">
+          Начать эксперименты
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn btn-ghost" id="btnReset" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Сбросить прогресс
+        </button>
+      </div>
+    </section>
+
+    <section class="mode-box" aria-label="Выбор режима работы">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#FFC9A3"/><path d="M12 7.5V12l3 2"/></svg>
+        Режим работы
+      </h2>
+      <div class="mode-switch">
+        <button class="mode-btn m-train" id="modeTrain" type="button" aria-pressed="false">
+          <b>Обучение с подсказками</b>
+          <span>Шпаргалки теории, опоры-микротемы и подсказки к критериям открыты сразу.</span>
+        </button>
+        <button class="mode-btn m-exam" id="modeExam" type="button" aria-pressed="false">
+          <b>Самостоятельная проверка</b>
+          <span>Самостоятельная письменная работа: без шпаргалок и смысловых опор. Разборы доступны после попытки ответа; образцы — после самопроверки.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="fipi-note" aria-label="Памятка по формату ОГЭ">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" fill="#FFED9B"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+        Что ждёт на ОГЭ: сверено с демоверсией ФИПИ
+      </h2>
+      <div class="fipi-grid">
+        <div class="fipi-item fipi-item--blue"><b>Текст</b>На ОГЭ текст прослушивается дважды. Здесь аудиозаписей нет, поэтому практикум работает с письменным текстом. Абзацы и микротемы не всегда совпадают.</div>
+        <div class="fipi-item fipi-item--mint"><b>Объём</b>Не менее 70 слов (учитываются и самостоятельные, и служебные слова), иначе работа не засчитывается.</div>
+        <div class="fipi-item fipi-item--lav"><b>Баллы</b>До 6 баллов: ИК1 — содержание, ИК2 — сжатие, ИК3 — логичность.</div>
+        <div class="fipi-item fipi-item--peach"><b>Приёмы</b>Для 2 баллов по ИК2 достаточно правильно применить один или несколько приёмов сжатия на протяжении всего текста. Практическая грамотность и фактическая точность оцениваются отдельно.</div>
+      </div>
+      <p class="section-sub">Источник: <a href="https://fipi.ru/oge/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener noreferrer">ФИПИ, демоверсия и критерии ОГЭ по русскому языку, учебный год 2026/27 (ОГЭ-2027)</a>. Рекомендуется сохранять лицо повествования. Последовательность повествования важна для логичности.</p>
+    </section>
+
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" fill="#C9E7B5"/><path d="M9 4v14M15 6v14"/></svg>
+      Карта лаборатории
+    </h2>
+    <p class="section-sub">Каждый исходный текст проходит все семь станций. Приёмы чередуются, сложность растёт. Любую станцию можно открыть сразу и вернуться позже — прогресс сохраняется в этом браузере.</p>
+    <div class="stations" id="stationsGrid"></div>
+
+    <footer class="footer">
+      <span class="sign">Николаева ПроОГЭ/ЕГЭ Про100</span>
+      <span>Прогресс обоих режимов хранится отдельно в этом браузере, без регистрации и передачи данных.</span>
+    </footer>
+  </main>
+
+  <!-- Экран: станция -->
+  <main class="screen" id="screen-station">
+    <div class="station-head" id="stationHead"></div>
+    <div class="steps-dots" id="stepsDots"></div>
+    <details class="theory" id="theoryBlock">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z" fill="#FFED9B"/><path d="M9.5 19h5M10.5 21.5h3"/></svg>
+        Шпаргалка лаборатории
+        <span class="hint">теория за 40 секунд</span>
+      </summary>
+      <div class="theory-body" id="theoryBody"></div>
+    </details>
+    <div class="task-card" id="taskCard"></div>
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="task-actions" id="taskActions"></div>
+  </main>
+
+  <!-- Экран: карта навыков -->
+  <main class="screen" id="screen-results">
+    <section class="results-hero">
+      <h1 id="resultsTitle">Твоя карта навыков</h1>
+      <p id="resultsIntro">Процент — доля выполненных объективно проверяемых заданий, решённых верно с первой попытки. Письменные работы учитываются отдельно как самопроверка, без автоматической оценки содержания.</p>
+    </section>
+    <div class="skill-list" id="skillList"></div>
+    <div class="overall" id="overallBox"></div>
+    <div class="task-actions" style="justify-content:center">
+      <button class="btn btn-blue" id="btnBackToMap" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        К станциям
+      </button>
+      <button class="btn btn-ghost" id="btnReset2" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Начать заново
+      </button>
+    </div>
+  </main>
+</div>
+
+<!-- Модальное подтверждение сброса -->
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Сбросить весь прогресс?</h3>
+    <p>Будут удалены результаты этого выпуска в обоих режимах. Другие выпуски не затрагиваются. Вернуть данные нельзя.</p>
+    <div class="task-actions">
+      <button class="btn btn-peach" id="btnModalYes" type="button">Да, сбросить</button>
+      <button class="btn btn-ghost" id="btnModalNo" type="button">Отмена</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   ИКОНКИ (inline SVG, единый стиль: тёмно-синий контур, пастель)
+   ============================================================ */
+function svgIcon(inner, fill){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#1B2A4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>';
+}
+const ICONS = {
+  target: svgIcon('<circle cx="12" cy="12" r="8.5" fill="#BBE9F2"/><circle cx="12" cy="12" r="4.5" fill="#FFFCF4"/><circle cx="12" cy="12" r="1.2" fill="#1B2A4A" stroke="none"/>'),
+  scissors: svgIcon('<circle cx="6.5" cy="6.5" r="2.6" fill="#C9E7B5"/><circle cx="6.5" cy="17.5" r="2.6" fill="#C9E7B5"/><path d="M8.7 8 20 19M8.7 16 20 5"/>'),
+  layers: svgIcon('<path d="M12 3.5 21 8.5l-9 5-9-5 9-5Z" fill="#DCD3F2"/><path d="m4.5 12.5 7.5 4.2 7.5-4.2"/><path d="m4.5 16 7.5 4.2L19.5 16"/>'),
+  wrench: svgIcon('<path d="M14.5 5.5a4.3 4.3 0 0 0-5.6 5.2L4 15.6 8.4 20l4.9-4.9a4.3 4.3 0 0 0 5.2-5.6L15.8 12l-2.5-2.5 1.2-4Z" fill="#FFC9A3"/>'),
+  radar: svgIcon('<circle cx="11" cy="13" r="7.5" fill="#FFD3E0"/><path d="M11 13 17 7"/><circle cx="11" cy="13" r="1.1" fill="#1B2A4A" stroke="none"/><path d="M18.5 18.5 21 21"/>'),
+  rocket: svgIcon('<path d="M12 3c3.2 2 5 5.6 5 9.2l-2.2 3.8H9.2L7 12.2C7 8.6 8.8 5 12 3Z" fill="#FFED9B"/><circle cx="12" cy="9.5" r="1.7" fill="#FFFCF4"/><path d="M9.5 16 7.5 20M14.5 16l2 4M10.5 19.5h3"/>'),
+  medal: svgIcon('<circle cx="12" cy="9.5" r="5.2" fill="#BBE9F2"/><path d="M12 7.2 13 9l2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L9 9.3l2-.3 1-1.8Z" fill="#FFED9B"/><path d="m9.3 14-2.3 6.5 4-2.4M14.7 14l2.3 6.5-4-2.4"/>'),
+  expert: svgIcon('<circle cx="12" cy="8" r="4.2" fill="#DCD3F2"/><path d="M4.5 20c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5" fill="#BBE9F2"/>'),
+  check: svgIcon('<path d="m4.5 12.5 5 5 10-11" stroke-width="2.4"/>'),
+  cross: svgIcon('<path d="m6 6 12 12M18 6 6 18" stroke-width="2.4"/>'),
+  arrowR: svgIcon('<path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.2"/>'),
+  arrowL: svgIcon('<path d="M19 12H5M11 18l-6-6 6-6" stroke-width="2.2"/>'),
+  retry: svgIcon('<path d="M3 12a9 9 0 1 0 3-6.7" stroke-width="2"/><path d="M3 4v5h5" stroke-width="2"/>'),
+  home: svgIcon('<path d="m4 11 8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8Z" fill="#BBE9F2"/><path d="M10 20v-5h4v5"/>'),
+  book: svgIcon('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" fill="#DCD3F2"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>')
+};
+
+/* ============================================================
+   ДАННЫЕ ВЫПУСКА 4: тексты 16–20 сборника изложений для ОГЭ
+   ============================================================ */
+const STATIONS = [
+  {
+    "id": "detect",
+    "num": 1,
+    "title": "Смысловой детектив",
+    "short": "Смысловой детектив",
+    "desc": "Определяй главную мысль и микротемы, отделяй главную информацию от второстепенной.",
+    "color": "#BBE9F2",
+    "icon": "target",
+    "skill": "detect",
+    "theory": {
+      "points": [
+        "Микротема — главная мысль смысловой части текста. Абзацы и микротемы не всегда совпадают.",
+        "Выдели ключевые утверждения автора, затем проверь, передают ли они главное содержание всей смысловой части.",
+        "Пример или деталь могут быть существенны, если без них нарушается смысл."
+      ],
+      "example": {
+        "bad": "Текст о книге.",
+        "good": "Книга помогает человеку понять самого себя и окружающий мир."
+      }
+    },
+    "tasks": [
+      {
+        "type": "micro",
+        "tag": "Микротемы",
+        "textId": 16,
+        "title": "Текст 16. «Времена меняются»",
+        "instr": "Прочитай исходный текст и выбери точную формулировку каждой микротемы.",
+        "blocks": [
+          {
+            "text": "Времена меняются, приходят новые поколения, у которых, казалось бы, всё не такое, как у прежних: вкусы, интересы, жизненные цели. Но трудноразрешимые личные вопросы между тем почему-то остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?",
+            "options": [
+              {
+                "t": "Хотя времена и поколения меняются, трудноразрешимые личные вопросы о любви остаются неизменными у всех поколений.",
+                "ok": true,
+                "ex": "Точно: сохранён и контраст «времена меняются», и вывод о неизменных вопросах с их примерами."
+              },
+              {
+                "t": "У новых поколений совершенно другие вкусы, интересы и жизненные цели.",
+                "ok": false,
+                "ex": "Половина мысли и искажение: автор говорит «казалось бы, не такое», а главное — о неизменных личных вопросах."
+              },
+              {
+                "t": "Подростки сегодня не понимают, что такое настоящая любовь.",
+                "ok": false,
+                "ex": "Добавление «от себя»: автор объединяет поколения, а не противопоставляет их."
+              }
+            ]
+          },
+          {
+            "text": "Юношеская мечта о любви – это, что бы ни говорили, прежде всего, мечта о взаимопонимании. Ведь подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию. Да и просто показать свои качества и способности перед тем, кто настроен к нему доброжелательно, кто готов его понять.",
+            "options": [
+              {
+                "t": "Мечта о любви — прежде всего мечта о взаимопонимании: подростку нужно реализовать себя в общении, проявить сочувствие и показать свои качества перед тем, кто готов его понять.",
+                "ok": true,
+                "ex": "Верно: главный тезис о взаимопонимании и его обоснование сохранены полностью."
+              },
+              {
+                "t": "Подростки мечтают только о романтических свиданиях.",
+                "ok": false,
+                "ex": "Прямое искажение и сужение: автор говорит о взаимопонимании и самореализации в общении."
+              },
+              {
+                "t": "Реализовать себя в общении со сверстниками подростку не обязательно.",
+                "ok": false,
+                "ex": "Противоположность тексту: автор подчёркивает — реализовать себя в общении «обязательно нужно»."
+              }
+            ]
+          },
+          {
+            "text": "Любовь — это безусловное и безграничное доверие двоих друг к другу. Доверие, которое раскрывает в каждом всё то лучшее, на что только способна личность. Настоящая любовь непременно включает в себя дружеские отношения, но не ограничивается ими. Она всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир.",
+            "options": [
+              {
+                "t": "Любовь — безграничное доверие двоих, раскрывающее лучшее в каждом; она больше дружбы, потому что только в любви мы признаём за другим полное право на всё, что составляет наш мир.",
+                "ok": true,
+                "ex": "Точно: определение любви, её отличие от дружбы и причина этого отличия собраны в одну микротему."
+              },
+              {
+                "t": "Любовь и дружба — одно и то же.",
+                "ok": false,
+                "ex": "Прямое искажение: автор утверждает, что любовь ВСЕГДА БОЛЬШЕ дружбы, хотя и включает дружеские отношения."
+              },
+              {
+                "t": "Доверие вредит личности, раскрывая её слабости.",
+                "ok": false,
+                "ex": "Противоположность тексту: доверие раскрывает ВСЁ ЛУЧШЕЕ, на что способна личность."
+              }
+            ]
+          }
+        ],
+        "explain": "Микротемы: 1) Хотя времена и поколения меняются, трудноразрешимые личные вопросы о любви остаются неизменными у всех поколений. 2) Мечта о любви — прежде всего мечта о взаимопонимании: подростку нужно реализовать себя в общении, проявить сочувствие и показать свои качества перед тем, кто готов его понять. 3) Любовь — безграничное доверие двоих, раскрывающее лучшее в каждом; она больше дружбы, потому что только в любви мы признаём за другим полное право на всё, что составляет наш мир."
+      },
+      {
+        "type": "micro",
+        "tag": "Микротемы",
+        "textId": 17,
+        "title": "Текст 17. «Неуверенность в себе»",
+        "instr": "Прочитай исходный текст и выбери точную формулировку каждой микротемы.",
+        "blocks": [
+          {
+            "text": "Неуверенность в себе — проблема древняя, однако она привлекла внимание медиков, педагогов и психологов сравнительно недавно — в середине XX века. Именно тогда стало понятно: всё усиливающаяся неуверенность в себе может стать причиной массы неприятностей — вплоть до серьёзных заболеваний, не говоря уже о житейских проблемах.",
+            "options": [
+              {
+                "t": "Неуверенность в себе — древняя проблема, но внимание науки она привлекла лишь в середине XX века, когда стало понятно: она приводит к житейским проблемам и даже заболеваниям.",
+                "ok": true,
+                "ex": "Верно: обе части микротемы — давность проблемы и недавнее её изучение с выводом о последствиях."
+              },
+              {
+                "t": "Неуверенность в себе возникла только в XX веке.",
+                "ok": false,
+                "ex": "Искажение: проблема ДРЕВНЯЯ, в XX веке её лишь начали изучать."
+              },
+              {
+                "t": "Неуверенность в себе полезна для здоровья.",
+                "ok": false,
+                "ex": "Противоположность тексту: она приводит к неприятностям вплоть до серьёзных заболеваний."
+              }
+            ]
+          },
+          {
+            "text": "А проблемы психологические? Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. А главное, ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае. Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.",
+            "options": [
+              {
+                "t": "Неуверенность в себе порождает зависимость от чужого мнения: человек видит поступки глазами окружающих, жаждет одобрения всех и становится нерешительным.",
+                "ok": true,
+                "ex": "Точно: причина (неуверенность), признаки зависимости и следствие (нерешительность) сохранены."
+              },
+              {
+                "t": "Зависимый от чужого мнения человек чувствует себя удобно и свободно.",
+                "ok": false,
+                "ex": "Противоположность тексту: автор пишет «как НЕУДОБНО чувствует себя зависимый»."
+              },
+              {
+                "t": "Пассажиры в трамвае — главные эксперты, чьего одобрения ждёт человек.",
+                "ok": false,
+                "ex": "Ироничный пример автора обобщает «одобрения ото всех»; делать из него главную мысль — искажение."
+              }
+            ]
+          },
+          {
+            "text": "Как же преодолеть неуверенность в себе? Одни учёные ищут ответ на этот вопрос, основываясь на физиологических процессах, другие опираются на психологию. Ясно одно — преодолеть неуверенность в себе можно лишь в случае, если человек способен правильно ставить цели, соотносить их с внешними обстоятельствами и позитивно оценивать свои результаты.",
+            "options": [
+              {
+                "t": "Преодолеть неуверенность можно, если человек правильно ставит цели, соотносит их с обстоятельствами и позитивно оценивает свои результаты.",
+                "ok": true,
+                "ex": "Верно: главный вывод автора («ясно одно») передан с обоими условиями."
+              },
+              {
+                "t": "Неуверенность в себе преодолеть невозможно.",
+                "ok": false,
+                "ex": "Противоположность тексту: автор называет конкретные условия преодоления."
+              },
+              {
+                "t": "Все учёные ищут ответ только в физиологии.",
+                "ok": false,
+                "ex": "Сужение: одни опираются на физиологию, ДРУГИЕ — на психологию."
+              }
+            ]
+          }
+        ],
+        "explain": "Микротемы: 1) Неуверенность в себе — древняя проблема, но внимание науки она привлекла лишь в середине XX века, когда стало понятно: она приводит к житейским проблемам и даже заболеваниям. 2) Неуверенность в себе порождает зависимость от чужого мнения: человек видит поступки глазами окружающих, жаждет одобрения всех и становится нерешительным. 3) Преодолеть неуверенность можно, если человек правильно ставит цели, соотносит их с обстоятельствами и позитивно оценивает свои результаты."
+      },
+      {
+        "type": "micro",
+        "tag": "Микротемы",
+        "textId": 18,
+        "title": "Текст 18. «Что такое искусство»",
+        "instr": "Прочитай исходный текст и выбери точную формулировку каждой микротемы.",
+        "blocks": [
+          {
+            "text": "Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет, конечно. Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это мораль и безнравственность, это познание мира и человека. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+            "options": [
+              {
+                "t": "Определить искусство одной формулой нельзя: оно многогранно; в искусстве человек создаёт свой образ, способный остаться после него как след в истории.",
+                "ok": true,
+                "ex": "Верно: отрицательный ответ на вопрос и мысль об образе-следе — это микротема; перечень граней законно обобщён."
+              },
+              {
+                "t": "Искусство — это только очарование и колдовство.",
+                "ok": false,
+                "ex": "Сужение: два элемента из длинного перечня противоположных граней искусства."
+              },
+              {
+                "t": "Образ, созданный в искусстве, умирает вместе с автором.",
+                "ok": false,
+                "ex": "Противоположность тексту: образ способен существовать ВНЕ автора и остаться ПОСЛЕ него."
+              }
+            ]
+          },
+          {
+            "text": "Момент обращения человека к творчеству, быть может, является величайшим открытием, не имеющим себе равного в истории. Ведь через искусство каждый отдельный человек и народ в целом осмысляет свои особенности, свою жизнь, своё место в мире. Искусство позволяет соприкоснуться с личностями, народами и цивилизациями, отдалёнными от нас временем и пространством. И не просто соприкоснуться, а узнать и понять их, потому что язык искусства универсален, и именно он даёт возможность человечеству ощутить себя как единое целое.",
+            "options": [
+              {
+                "t": "Обращение человека к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и, благодаря универсальному языку искусства, понимают другие цивилизации, ощущая единство человечества.",
+                "ok": true,
+                "ex": "Точно: оценка «величайшее открытие», функции искусства и вывод об универсальном языке сохранены."
+              },
+              {
+                "t": "Язык искусства доступен только узким специалистам.",
+                "ok": false,
+                "ex": "Противоположность тексту: язык искусства УНИВЕРСАЛЕН, он объединяет человечество."
+              },
+              {
+                "t": "Искусство позволяет лишь развлекаться и не требует осмысления.",
+                "ok": false,
+                "ex": "Искажение: автор говорит об ОСМЫСЛЕНИИ жизни и места в мире — это противоположность развлечению."
+              }
+            ]
+          },
+          {
+            "text": "Вот почему ещё с глубокой древности сформировалось отношение к искусству не как к развлечению или забаве, а как к могучей силе, способной не только запечатлеть образ времени и человека, но и передать его потомкам.",
+            "options": [
+              {
+                "t": "Ещё с глубокой древности искусство воспринимают не как развлечение, а как могучую силу, способную запечатлеть образ времени и человека и передать его потомкам.",
+                "ok": true,
+                "ex": "Верно: финальный вывод текста передан полностью, с обеими частями противопоставления."
+              },
+              {
+                "t": "Искусство с древности ценили как лёгкую забаву.",
+                "ok": false,
+                "ex": "Прямое искажение: автор говорит «НЕ как к развлечению или забаве»."
+              },
+              {
+                "t": "Передать образ времени потомкам искусство не способно.",
+                "ok": false,
+                "ex": "Противоположность выводу автора: именно передача потомкам — главная сила искусства."
+              }
+            ]
+          }
+        ],
+        "explain": "Микротемы: 1) Определить искусство одной формулой нельзя: оно многогранно; в искусстве человек создаёт свой образ, способный остаться после него как след в истории. 2) Обращение человека к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и, благодаря универсальному языку искусства, понимают другие цивилизации, ощущая единство человечества. 3) Ещё с глубокой древности искусство воспринимают не как развлечение, а как могучую силу, способную запечатлеть образ времени и человека и передать его потомкам."
+      },
+      {
+        "type": "micro",
+        "tag": "Микротемы",
+        "textId": 19,
+        "title": "Текст 19. «Дружба лежит в сердце»",
+        "instr": "Прочитай исходный текст и выбери точную формулировку каждой микротемы.",
+        "blocks": [
+          {
+            "text": "Дружба — это не что-то внешнее. Дружба лежит глубоко в сердце. Нельзя заставить себя быть другом кому-то или заставить кого-то быть твоим другом.",
+            "options": [
+              {
+                "t": "Дружба — не что-то внешнее, она лежит глубоко в сердце: нельзя заставить себя или другого дружить.",
+                "ok": true,
+                "ex": "Точно: тезис о внутренней природе дружбы и оба запрета сохранены."
+              },
+              {
+                "t": "Дружбу можно приказать себе или другому человеку.",
+                "ok": false,
+                "ex": "Прямая противоположность: дружбу нельзя ЗАСТАВИТЬ — она лежит в сердце."
+              },
+              {
+                "t": "Дружба — внешнее, поверхностное отношение.",
+                "ok": false,
+                "ex": "Искажение: автор прямо утверждает, что дружба — НЕ внешнее."
+              }
+            ]
+          },
+          {
+            "text": "Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны, например, общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.",
+            "options": [
+              {
+                "t": "Главные условия дружбы — взаимное уважение и доверие; важны и общие нравственные ценности, а общие интересы непринципиальны для проверенной временем дружбы.",
+                "ok": true,
+                "ex": "Верно: собраны все четыре условия с правильной градацией — два главных, ценности важны, интересы непринципиальны."
+              },
+              {
+                "t": "Для дружбы достаточно только общих интересов и увлечений.",
+                "ok": false,
+                "ex": "Искажение градации: общие интересы НЕПРИНЦИПИАЛЬНЫ, главное — уважение и доверие."
+              },
+              {
+                "t": "Друг не должен иметь права на ошибку.",
+                "ok": false,
+                "ex": "Противоположность тексту: автор прямо пишет, что друг может ошибаться, ведь все мы несовершенны."
+              }
+            ]
+          },
+          {
+            "text": "Дружеские чувства не зависят от возраста. Они могут быть очень сильными и приносить человеку множество переживаний. Но без дружбы жизнь немыслима.",
+            "options": [
+              {
+                "t": "Дружеские чувства не зависят от возраста и могут быть очень сильными; без дружбы жизнь немыслима.",
+                "ok": true,
+                "ex": "Точно: оба тезиса финального абзаца переданы без потерь."
+              },
+              {
+                "t": "Крепкая дружба возможна только в детстве.",
+                "ok": false,
+                "ex": "Сужение и искажение: чувства НЕ ЗАВИСЯТ от возраста."
+              },
+              {
+                "t": "Без дружбы жизнь вполне возможна и легка.",
+                "ok": false,
+                "ex": "Противоположность выводу автора: без дружбы жизнь НЕМЫСЛИМА."
+              }
+            ]
+          }
+        ],
+        "explain": "Микротемы: 1) Дружба — не что-то внешнее, она лежит глубоко в сердце: нельзя заставить себя или другого дружить. 2) Главные условия дружбы — взаимное уважение и доверие; важны и общие нравственные ценности, а общие интересы непринципиальны для проверенной временем дружбы. 3) Дружеские чувства не зависят от возраста и могут быть очень сильными; без дружбы жизнь немыслима."
+      },
+      {
+        "type": "micro",
+        "tag": "Микротемы",
+        "textId": 20,
+        "title": "Текст 20. «Дети и война»",
+        "instr": "Прочитай исходный текст и выбери точную формулировку каждой микротемы.",
+        "blocks": [
+          {
+            "text": "Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах, и перед ними были не тетради, а бронебойные снаряды и пулемётные ленты. Они ещё не обладали жизненным опытом и поэтому не понимали истинной ценности простых вещей, которым не придаёшь значения в повседневной мирной жизни.",
+            "options": [
+              {
+                "t": "Война была для детей жестокой и грубой школой: они не понимали ценности простых вещей, потому что не обладали жизненным опытом.",
+                "ok": true,
+                "ex": "Верно: образ школы, контраст с мирной школой и причина непонимания ценности вещей сохранены."
+              },
+              {
+                "t": "Дети на войне учились за партами, как в обычной школе.",
+                "ok": false,
+                "ex": "Прямая противоположность тексту: они сидели НЕ за партами, а в мёрзлых окопах."
+              },
+              {
+                "t": "Простые вещи не имеют ценности в мирной жизни.",
+                "ok": false,
+                "ex": "Искажение: вещи имеют ценность, просто в мирной жизни её не замечают без жизненного опыта."
+              }
+            ]
+          },
+          {
+            "text": "Война наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли по-детски радоваться весеннему журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.",
+            "options": [
+              {
+                "t": "Война наполнила душевный опыт детей до предела; вернувшиеся сохранили чистый мир, веру и надежду, став непримиримее к несправедливости и добрее к добру.",
+                "ok": true,
+                "ex": "Верно: наполненность опыта и главный итог для вернувшихся переданы без искажений."
+              },
+              {
+                "t": "Война уничтожила в детях веру и надежду навсегда.",
+                "ok": false,
+                "ex": "Противоположность тексту: вернувшиеся СУМЕЛИ СОХРАНИТЬ чистый мир, веру и надежду."
+              },
+              {
+                "t": "Плакать от ненависти — признак душевной слабости.",
+                "ok": false,
+                "ex": "Добавление оценки «от себя»: автор констатирует наполненность опыта, а не осуждает эмоции."
+              }
+            ]
+          },
+          {
+            "text": "Хотя война и стала уже историей, но память о ней должна жить, ведь главные участники истории — это Люди и Время. Не забывать Время — это значит не забывать Людей, не забывать Людей — это значит не забывать Время.",
+            "options": [
+              {
+                "t": "Память о войне должна жить, ведь главные участники истории — Люди и Время: не забывать Время — значит не забывать Людей.",
+                "ok": true,
+                "ex": "Точно: призыв к памяти и формула взаимосвязи Людей и Времени сохранены."
+              },
+              {
+                "t": "Раз война стала историей, память о ней можно не хранить.",
+                "ok": false,
+                "ex": "Прямая противоположность выводу автора: память о войне ДОЛЖНА жить."
+              },
+              {
+                "t": "Главный участник истории — только Время, люди не важны.",
+                "ok": false,
+                "ex": "Искажение формулы: Люди и Время равнозначны и взаимосвязаны."
+              }
+            ]
+          }
+        ],
+        "explain": "Микротемы: 1) Война была для детей жестокой и грубой школой: они не понимали ценности простых вещей, потому что не обладали жизненным опытом. 2) Война наполнила душевный опыт детей до предела; вернувшиеся сохранили чистый мир, веру и надежду, став непримиримее к несправедливости и добрее к добру. 3) Память о войне должна жить, ведь главные участники истории — Люди и Время: не забывать Время — значит не забывать Людей."
+      }
+    ]
+  },
+  {
+    "id": "exclude",
+    "num": 2,
+    "title": "Лаборатория исключения",
+    "short": "Исключение",
+    "desc": "Исключай второстепенные элементы без потери смысла и без грамматических ошибок.",
+    "color": "#C9E7B5",
+    "icon": "scissors",
+    "skill": "exclude",
+    "theory": {
+      "points": [
+        "Исключение — удаление второстепенных элементов: повторов, уточнений, отдельных примеров.",
+        "Не удаляй детали автоматически: сначала проверь, не несут ли они важного смысла.",
+        "После удаления прочитай оставшийся текст целиком: грамматика, пунктуация и логика должны сохраниться."
+      ],
+      "example": {
+        "bad": "Мы долго, очень долго шли по улице.",
+        "good": "Мы долго шли по улице."
+      }
+    },
+    "tasks": [
+      {
+        "type": "delete",
+        "tag": "Вычеркивание",
+        "textId": 16,
+        "title": "Текст 16. Исключение второстепенного фрагмента",
+        "instr": "Выбери фрагмент, который в данном учебном варианте можно убрать без потери главного содержания. После проверки прочитай получившийся текст.",
+        "frags": [
+          {
+            "t": "Любовь — это безусловное и безграничное доверие двоих друг к другу. ",
+            "role": "keep"
+          },
+          {
+            "t": "Доверие, которое раскрывает в каждом всё то лучшее",
+            "role": "keep"
+          },
+          {
+            "t": ", на что только способна личность",
+            "role": "drop",
+            "note": "В данном варианте этот фрагмент можно исключить: основная мысль сохраняется. Другие способы сокращения тоже возможны."
+          },
+          {
+            "t": ". ",
+            "role": "keep"
+          },
+          {
+            "t": "Настоящая любовь непременно включает в себя дружеские отношения, но не ограничивается ими. ",
+            "role": "keep"
+          },
+          {
+            "t": "Она всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир.",
+            "role": "keep"
+          }
+        ],
+        "explain": "После исключения: «Любовь — это безусловное и безграничное доверие двоих друг к другу. Доверие, которое раскрывает в каждом всё то лучшее. Настоящая любовь непременно включает в себя дружеские отношения, но не ограничивается ими. Она всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир.»."
+      },
+      {
+        "type": "delete",
+        "tag": "Вычеркивание",
+        "textId": 17,
+        "title": "Текст 17. Исключение второстепенного фрагмента",
+        "instr": "Выбери фрагмент, который в данном учебном варианте можно убрать без потери главного содержания. После проверки прочитай получившийся текст.",
+        "frags": [
+          {
+            "t": "А проблемы психологические? ",
+            "role": "keep"
+          },
+          {
+            "t": "Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. ",
+            "role": "keep"
+          },
+          {
+            "t": "Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. ",
+            "role": "keep"
+          },
+          {
+            "t": "А главное, ему хочется одобрения ото всех",
+            "role": "keep"
+          },
+          {
+            "t": ", начиная с близких и заканчивая пассажирами в трамвае",
+            "role": "drop",
+            "note": "В данном варианте этот фрагмент можно исключить: основная мысль сохраняется. Другие способы сокращения тоже возможны."
+          },
+          {
+            "t": ". ",
+            "role": "keep"
+          },
+          {
+            "t": "Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.",
+            "role": "keep"
+          }
+        ],
+        "explain": "После исключения: «А проблемы психологические? Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. А главное, ему хочется одобрения ото всех. Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.»."
+      },
+      {
+        "type": "delete",
+        "tag": "Вычеркивание",
+        "textId": 18,
+        "title": "Текст 18. Исключение второстепенного фрагмента",
+        "instr": "Выбери фрагмент, который в данном учебном варианте можно убрать без потери главного содержания. После проверки прочитай получившийся текст.",
+        "frags": [
+          {
+            "t": "Можно ли одной исчерпывающей формулой определить, что такое искусство? ",
+            "role": "keep"
+          },
+          {
+            "t": "Нет, конечно. ",
+            "role": "keep"
+          },
+          {
+            "t": "Искусство — это очарование и колдовство, это выявление смешного и трагедийного",
+            "role": "keep"
+          },
+          {
+            "t": ", это мораль и безнравственность",
+            "role": "drop",
+            "note": "В данном варианте этот фрагмент можно исключить: основная мысль сохраняется. Другие способы сокращения тоже возможны."
+          },
+          {
+            "t": ", это познание мира и человека. ",
+            "role": "keep"
+          },
+          {
+            "t": "В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+            "role": "keep"
+          }
+        ],
+        "explain": "После исключения: «Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет, конечно. Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это познание мира и человека. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.»."
+      },
+      {
+        "type": "delete",
+        "tag": "Вычеркивание",
+        "textId": 19,
+        "title": "Текст 19. Исключение второстепенного фрагмента",
+        "instr": "Выбери фрагмент, который в данном учебном варианте можно убрать без потери главного содержания. После проверки прочитай получившийся текст.",
+        "frags": [
+          {
+            "t": "Для дружбы нужно очень многое. ",
+            "role": "keep"
+          },
+          {
+            "t": "Прежде всего — взаимное уважение. ",
+            "role": "keep"
+          },
+          {
+            "t": "Что означает уважать своего друга? ",
+            "role": "keep"
+          },
+          {
+            "t": "Это значит считаться с его мнением и признавать его положительные черты. ",
+            "role": "keep"
+          },
+          {
+            "t": "Уважение проявляется в словах и делах. ",
+            "role": "keep"
+          },
+          {
+            "t": "Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. ",
+            "role": "keep"
+          },
+          {
+            "t": "В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. ",
+            "role": "keep"
+          },
+          {
+            "t": "Конечно, друг может совершать ошибки. ",
+            "role": "keep"
+          },
+          {
+            "t": "Но ведь все мы несовершенны. ",
+            "role": "keep"
+          },
+          {
+            "t": "Это два основных и главных условия для дружбы. ",
+            "role": "keep"
+          },
+          {
+            "t": "Кроме этого, для дружбы важны",
+            "role": "keep"
+          },
+          {
+            "t": ", например,",
+            "role": "drop",
+            "note": "В данном варианте этот фрагмент можно исключить: основная мысль сохраняется. Другие способы сокращения тоже возможны."
+          },
+          {
+            "t": " общие нравственные ценности. ",
+            "role": "keep"
+          },
+          {
+            "t": "Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. ",
+            "role": "keep"
+          },
+          {
+            "t": "Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. ",
+            "role": "keep"
+          },
+          {
+            "t": "Укрепляют дружбу и общие интересы или увлечения. ",
+            "role": "keep"
+          },
+          {
+            "t": "Однако для дружбы, которая существует давно и проверена временем, это не принципиально.",
+            "role": "keep"
+          }
+        ],
+        "explain": "После исключения: «Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.»."
+      },
+      {
+        "type": "delete",
+        "tag": "Вычеркивание",
+        "textId": 20,
+        "title": "Текст 20. Исключение второстепенного фрагмента",
+        "instr": "Выбери фрагмент, который в данном учебном варианте можно убрать без потери главного содержания. После проверки прочитай получившийся текст.",
+        "frags": [
+          {
+            "t": "Война наполнила их душевный опыт до предела. ",
+            "role": "keep"
+          },
+          {
+            "t": "Они могли плакать не от горя, а от ненависти, могли по-детски радоваться ",
+            "role": "keep"
+          },
+          {
+            "t": "весеннему ",
+            "role": "drop",
+            "note": "В данном варианте этот фрагмент можно исключить: основная мысль сохраняется. Другие способы сокращения тоже возможны."
+          },
+          {
+            "t": "журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. ",
+            "role": "keep"
+          },
+          {
+            "t": "Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.",
+            "role": "keep"
+          }
+        ],
+        "explain": "После исключения: «Война наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли по-детски радоваться журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.»."
+      }
+    ]
+  },
+  {
+    "id": "generalize",
+    "num": 3,
+    "title": "Лаборатория обобщения",
+    "short": "Обобщение",
+    "desc": "Заменяй перечисления и частные примеры обобщающими формулировками.",
+    "color": "#DCD3F2",
+    "icon": "layers",
+    "skill": "generalize",
+    "theory": {
+      "points": [
+        "При обобщении несколько частных сведений заменяют ёмким словом или выражением.",
+        "Обобщающее слово должно охватывать все существенные элементы перечня.",
+        "Избегай чрезмерно широких формулировок и новых утверждений."
+      ],
+      "example": {
+        "bad": "Книги, фильмы, спектакли помогают понимать людей.",
+        "good": "Произведения искусства помогают понимать людей."
+      }
+    },
+    "tasks": [
+      {
+        "type": "choice",
+        "tag": "Подбери обобщение",
+        "textId": 16,
+        "title": "Текст 16. Способности подростка",
+        "instr": "Выбери лучший сжатый вариант фразы из исходного текста.",
+        "src": "<b>Исходная фраза:</b> Подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию. Да и просто показать свои качества и способности перед тем, кто настроен к нему доброжелательно, кто готов его понять.",
+        "options": [
+          {
+            "t": "Подростку нужно реализовать себя в общении со сверстниками: проявить сочувствие и показать свои качества перед тем, кто готов его понять.",
+            "ok": true,
+            "ex": "Верно: «сочувствие, сопереживание» обобщены до «сочувствия», «доброжелательно настроенный» сжато до «готового понять» — смысл сохранён."
+          },
+          {
+            "t": "Подростку нужно показать свои способности перед всеми людьми без разбора.",
+            "ok": false,
+            "ex": "Искажение: перед тем, кто настроен ДОБРОЖЕЛАТЕЛЬНО и готов понять, — не «перед всеми»."
+          },
+          {
+            "t": "Подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию, показать качества и способности перед тем, кто настроен доброжелательно и готов его понять.",
+            "ok": false,
+            "ex": "Сжатия нет: фраза перенесена почти целиком."
+          }
+        ],
+        "explain": "Близкие понятия «сочувствие — сопереживание» законно объединяются одним словом; длинное описание слушателя упрощается до «готового понять»."
+      },
+      {
+        "type": "choice",
+        "tag": "Подбери обобщение",
+        "textId": 17,
+        "title": "Текст 17. Чьё одобрение важно",
+        "instr": "Выбери лучший сжатый вариант.",
+        "src": "<b>Исходная фраза:</b> Ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае.",
+        "options": [
+          {
+            "t": "Ему хочется одобрения ото всех — от близких до совершенно случайных людей.",
+            "ok": true,
+            "ex": "Верно: ироничная пара «близкие — пассажиры в трамвае» обобщена до «от близких до случайных людей» — смысл и градация сохранены."
+          },
+          {
+            "t": "Ему хочется одобрения только от близких людей.",
+            "ok": false,
+            "ex": "Сужение: автор подчёркивает «ото ВСЕХ», вплоть до случайных прохожих."
+          },
+          {
+            "t": "Ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае.",
+            "ok": false,
+            "ex": "Сжатия нет: пример перенесён целиком."
+          }
+        ],
+        "explain": "Конкретный ироничный пример («пассажиры в трамвае») обобщается до «случайных людей» — гипербола автора читается и в обобщённом виде."
+      },
+      {
+        "type": "choice",
+        "tag": "Подбери обобщение",
+        "textId": 18,
+        "title": "Текст 18. Грани искусства",
+        "instr": "Выбери лучший сжатый вариант.",
+        "src": "<b>Исходная фраза:</b> Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это мораль и безнравственность, это познание мира и человека.",
+        "options": [
+          {
+            "t": "Искусство — это понятие многогранное: оно включает противоположные грани и познаёт мир и человека.",
+            "ok": true,
+            "ex": "Верно: четырёхчастный перечень противоположностей обобщён до «многогранного» — именно так сжимает образец сборника."
+          },
+          {
+            "t": "Искусство — это только познание мира и человека.",
+            "ok": false,
+            "ex": "Потеря информации: четвёртый элемент перечня вместо обобщения всех четырёх."
+          },
+          {
+            "t": "Искусство невозможно определить, поэтому оно бессмысленно.",
+            "ok": false,
+            "ex": "Ложный вывод: отсутствие одной формулы не делает искусство бессмысленным — дальше автор называет его ценность."
+          }
+        ],
+        "explain": "Перечень из четырёх пар противоположностей — идеальный объект для обобщения одним словом «многогранное». Так поступает и образец из сборника."
+      },
+      {
+        "type": "choice",
+        "tag": "Подбери обобщение",
+        "textId": 19,
+        "title": "Текст 19. Общие ценности друзей",
+        "instr": "Выбери лучший сжатый вариант.",
+        "src": "<b>Исходная фраза:</b> Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями.",
+        "options": [
+          {
+            "t": "Людям с разными нравственными ценностями тяжело быть друзьями.",
+            "ok": true,
+            "ex": "Верно: длинная конструкция «по-разному смотрят на то, что добро и что зло» обобщена до «разных нравственных ценностей» — без потери смысла."
+          },
+          {
+            "t": "Друзьями может быть кто угодно, ценности не важны.",
+            "ok": false,
+            "ex": "Противоположность тексту: автор утверждает, что разные взгляды на добро и зло мешают дружбе."
+          },
+          {
+            "t": "Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями.",
+            "ok": false,
+            "ex": "Сжатия нет: фраза перенесена дословно."
+          }
+        ],
+        "explain": "Сложное определение обобщаем до термина «нравственные ценности» — он уже есть в тексте выше («общие нравственные ценности»)."
+      },
+      {
+        "type": "choice",
+        "tag": "Допустимые варианты",
+        "multi": true,
+        "textId": 20,
+        "title": "Текст 20. Вернувшиеся с войны",
+        "instr": "Выбери вариант, который сжимает текст через обобщение. Правильных ответов <b>два</b> — достаточно выбрать любой.",
+        "src": "<b>Исходная фраза:</b> Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.",
+        "options": [
+          {
+            "t": "Вернувшиеся с войны сумели сохранить чистый мир, веру и надежду и стали добрее к добру и непримиримее к несправедливости.",
+            "ok": true,
+            "ex": "Верно: «те, кто остался в живых, вернулись» обобщено до «вернувшихся», «чистый, лучезарный мир» сжато до «чистого мира» — вывод сохранён."
+          },
+          {
+            "t": "Вернувшиеся с войны сохранили чистый мир, веру и надежду, стали непримиримее к несправедливости и добрее к добру.",
+            "ok": true,
+            "ex": "Сохранены и душевные качества, и отношение к добру и несправедливости."
+          },
+          {
+            "t": "Вернувшиеся с войны забыли веру и надежду и озлобились.",
+            "ok": false,
+            "ex": "Прямая противоположность тексту: они СОХРАНИЛИ веру и надежду и стали ДОБРЕЕ."
+          }
+        ],
+        "explain": "Смысловая группа «те, кто остался в живых, вернулись с войны» заменена словосочетанием «вернувшиеся с войны»; сохраняются их душевные качества и отношение к добру и несправедливости."
+      }
+    ]
+  },
+  {
+    "id": "simplify",
+    "num": 4,
+    "title": "Лаборатория упрощения",
+    "short": "Упрощение",
+    "desc": "Перестраивай сложные конструкции: слияние предложений, замена причастий, прямая речь.",
+    "color": "#F8D9C4",
+    "icon": "puzzle",
+    "skill": "simplify",
+    "theory": {
+      "points": [
+        "Упрощение — сокращение синтаксической конструкции при сохранении смысла.",
+        "Возможны замена придаточного оборотом, слияние предложений, замена прямой речи косвенной.",
+        "Проверь, к какому слову относится оборот, и сохрани отношения причины, условия, противопоставления."
+      ],
+      "example": {
+        "bad": "Книга, которая лежала на столе, принадлежала другу.",
+        "good": "Лежавшая на столе книга принадлежала другу."
+      }
+    },
+    "tasks": [
+      {
+        "type": "choice",
+        "tag": "Упрости конструкцию",
+        "textId": 16,
+        "title": "Текст 16. Вопросы поколений",
+        "instr": "Выбери вариант с упрощённой конструкцией, который сохраняет смысл.",
+        "src": "<b>Исходная фраза:</b> Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?",
+        "options": [
+          {
+            "t": "Нынешних подростков, как когда-то их родителей, волнуют те же вопросы о любви.",
+            "ok": true,
+            "ex": "Верно: оба вопроса обобщены до «вопросов о любви», «в своё время» сжато до «когда-то» — смысл и сравнение поколений сохранены."
+          },
+          {
+            "t": "Нынешних подростков волнует, как обратить на себя внимание того, кто нравится, и как отличить увлечение от настоящей любви, но родителей это не волновало.",
+            "ok": false,
+            "ex": "Искажение: добавлено «родителей не волновало», хотя автор утверждает обратное — волновало ТО ЖЕ САМОЕ."
+          },
+          {
+            "t": "Подростков волнует всё то же самое, что и раньше.",
+            "ok": false,
+            "ex": "Слишком расплывчато: «всё то же, что раньше» не передаёт, что речь о личных вопросах любви, и теряет сравнение с родителями."
+          }
+        ],
+        "explain": "Два однородных вопроса законно обобщаются в «вопросы о любви» — тема обоих вопросов одна, и сравнение поколений сохраняется."
+      },
+      {
+        "type": "choice",
+        "tag": "Упрости конструкцию",
+        "textId": 17,
+        "title": "Текст 17. Ответ учёных",
+        "instr": "Выбери вариант с упрощённой конструкцией, который сохраняет смысл.",
+        "src": "<b>Исходная фраза:</b> Одни учёные ищут ответ на этот вопрос, основываясь на физиологических процессах, другие опираются на психологию.",
+        "options": [
+          {
+            "t": "Одни учёные ищут ответ в физиологии, другие — в психологии.",
+            "ok": true,
+            "ex": "Верно: деепричастие «основываясь на физиологических процессах» упрощено до «в физиологии» — кратко и без потери смысла."
+          },
+          {
+            "t": "Все учёные ищут ответ на этот вопрос, основываясь на физиологических процессах и психологии одновременно.",
+            "ok": false,
+            "ex": "Искажение: автор РАЗДЕЛЯЕТ учёных на две группы, а не объединяет подходы."
+          },
+          {
+            "t": "Учёные ищут ответ.",
+            "ok": false,
+            "ex": "Потеря информации: исчезло разделение подходов, которое важно для микротемы."
+          }
+        ],
+        "explain": "Деепричастный оборот «основываясь на…» упрощается до предлога «в» — предложение легчает, а разделение «одни — другие» сохраняется."
+      },
+      {
+        "type": "choice",
+        "tag": "Упрости конструкцию",
+        "textId": 18,
+        "title": "Текст 18. Образ человека в искусстве",
+        "instr": "Выбери вариант с упрощённой конструкцией, который сохраняет смысл.",
+        "src": "<b>Исходная фраза:</b> В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+        "options": [
+          {
+            "t": "В искусстве человек создаёт свой образ, который может существовать без него и остаться после него как след в истории.",
+            "ok": true,
+            "ex": "Верно: «как нечто отдельное, способное» упрощено до «который может» — смысл не изменился."
+          },
+          {
+            "t": "В искусстве человек создаёт образ, который всегда исчезает вместе с автором.",
+            "ok": false,
+            "ex": "Противоположность тексту: образ способен остаться ПОСЛЕ автора."
+          },
+          {
+            "t": "Человек создаёт в искусстве образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+            "ok": false,
+            "ex": "Сжатия нет: сложная конструкция перенесена дословно."
+          }
+        ],
+        "explain": "Конструкцию «как нечто отдельное, способное…» заменяем простым придаточным «который может…» — фраза легчает без потери информации."
+      },
+      {
+        "type": "choice",
+        "tag": "Упрости конструкцию",
+        "textId": 19,
+        "title": "Текст 19. Уважение к другу",
+        "instr": "Выбери вариант с упрощённой конструкцией, который сохраняет смысл.",
+        "src": "<b>Исходная фраза:</b> Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах.",
+        "options": [
+          {
+            "t": "Уважать друга — значит считаться с его мнением и признавать его достоинства в словах и делах.",
+            "ok": true,
+            "ex": "Верно: вопрос с ответом упрощён до одного предложения-определения, три фразы слиты в одну — все элементы на месте."
+          },
+          {
+            "t": "Уважать друга — значит просто хорошо к нему относиться.",
+            "ok": false,
+            "ex": "Слишком расплывчато: конкретные признаки уважения (мнение, достоинства, слова и дела) потеряны."
+          },
+          {
+            "t": "Уважение проявляется в словах и делах, но считаться с мнением друга необязательно.",
+            "ok": false,
+            "ex": "Искажение: считаться с мнением — ядро определения уважения, а не необязательная деталь."
+          }
+        ],
+        "explain": "Вопрос-ответ автора и два отдельных предложения сливаются в одно определение — типичное упрощение для изложения."
+      },
+      {
+        "type": "choice",
+        "tag": "Допустимые варианты",
+        "multi": true,
+        "textId": 20,
+        "title": "Текст 20. Формула памяти",
+        "instr": "Выбери вариант с упрощённой конструкцией, который сохраняет смысл. Правильных ответов <b>два</b> — достаточно выбрать любой.",
+        "src": "<b>Исходная фраза:</b> Не забывать Время — это значит не забывать Людей, не забывать Людей — это значит не забывать Время.",
+        "options": [
+          {
+            "t": "Не забывать Время — значит не забывать Людей, и наоборот.",
+            "ok": true,
+            "ex": "Верно: кольцевая формула автора упрощена до одного предложения с «и наоборот» — взаимосвязь сохранена."
+          },
+          {
+            "t": "Память о Времени неотделима от памяти о Людях.",
+            "ok": true,
+            "ex": "Сохранена взаимозависимость обеих мыслей."
+          },
+          {
+            "t": "Время помнит людей, а люди помнят время.",
+            "ok": false,
+            "ex": "Искажение: «не забывать» — призыв к памяти потомков, а не утверждение о взаимной памяти."
+          }
+        ],
+        "explain": "Два зеркальных предложения автора можно слить одним оборотом «и наоборот» или объединить в общий призыв — оба упрощения сохраняют формулу взаимосвязи."
+      }
+    ]
+  },
+  {
+    "id": "detector",
+    "num": 5,
+    "title": "Ловушки компрессии",
+    "short": "Ловушки",
+    "desc": "Находи искажения: добавленное «от себя», перевернутый вывод, абсолютизация, ложные связи.",
+    "color": "#F2B8C6",
+    "icon": "alert",
+    "skill": "detect",
+    "theory": {
+      "points": [
+        "Проверяй, все ли микротемы сохранены, нет ли добавлений и искажений.",
+        "Сверяй причинные, временные и другие логические связи с исходником.",
+        "Если текст переписан без сжатия, ИК2 снижается независимо от содержания."
+      ],
+      "example": {
+        "bad": "Друг помогает только в радости.",
+        "good": "Друг помогает в трудную минуту и разделяет радость."
+      }
+    },
+    "tasks": [
+      {
+        "type": "choice",
+        "tag": "Найди искажение",
+        "textId": 16,
+        "title": "Текст 16. Любовь больше дружбы",
+        "instr": "Все варианты, кроме одного, содержат искажение. Найди корректный сжатый вариант.",
+        "options": [
+          {
+            "t": "Любовь — безграничное доверие двоих, и она всегда больше дружбы, поскольку только в любви мы признаём за другим полное право на всё, что составляет наш мир.",
+            "ok": true,
+            "ex": "Корректно: определение любви, её превосходство над дружбой и причина переданы без изменений."
+          },
+          {
+            "t": "Настоящая любовь не включает в себя дружеские отношения, потому что дружба мешает любви.",
+            "ok": false,
+            "ex": "Двойное искажение: любовь НЕПРЕМЕННО ВКЛЮЧАЕТ дружеские отношения, а «дружба мешает любви» — выдуманная причина."
+          },
+          {
+            "t": "Любовь — это безусловное доверие, поэтому в любви мы всегда контролируем другого человека.",
+            "ok": false,
+            "ex": "Ложный вывод: из доверия сделан противоположный вывод о контроле — противоположность «признаем полное право на наш мир»."
+          }
+        ],
+        "explain": "Самая частая ловушка — перевернутый вывод: мысль автора «любовь больше дружбы» нельзя превращать в «дружба мешает любви»."
+      },
+      {
+        "type": "choice",
+        "tag": "Найди искажение",
+        "textId": 17,
+        "title": "Текст 17. Зависимость от мнения",
+        "instr": "Все варианты, кроме одного, содержат искажение. Найди корректный сжатый вариант.",
+        "options": [
+          {
+            "t": "Неуверенность в себе порождает зависимость от чужого мнения: чужие оценки важнее собственных, поступки видятся глазами окружающих, хочется одобрения ото всех.",
+            "ok": true,
+            "ex": "Корректно: причина, все три признака зависимости и их градация сохранены."
+          },
+          {
+            "t": "Зависимый от чужого мнения человек ценит собственные оценки выше чужих и поэтому становится решительным.",
+            "ok": false,
+            "ex": "Перевернутый вывод: чужие оценки важнее собственных, а следствие — НЕРЕШИТЕЛЬНОСТЬ, а не решительность."
+          },
+          {
+            "t": "Неуверенность в себе — проблема древняя, потому что в древности люди болели чаще, чем сейчас.",
+            "ok": false,
+            "ex": "Выдуманная причина: связь «древняя — болели чаще» в тексте отсутствует; древность проблемы и её изучение в XX веке — разные тезисы."
+          }
+        ],
+        "explain": "Остерегайся «перевернутых» признаков: если в исходнике «чужие оценки важнее собственных», то «собственные важнее чужих» — уже искажение."
+      },
+      {
+        "type": "choice",
+        "tag": "Найди искажение",
+        "textId": 18,
+        "title": "Текст 18. Язык искусства",
+        "instr": "Все варианты, кроме одного, содержат искажение. Найди корректный сжатый вариант.",
+        "options": [
+          {
+            "t": "Через искусство человек и народ осмысляют свою жизнь и понимают цивилизации, отдалённые временем и пространством, потому что язык искусства универсален.",
+            "ok": true,
+            "ex": "Корректно: обе функции искусства и причина (универсальность языка) сохранены."
+          },
+          {
+            "t": "Язык искусства универсален, поэтому все люди обязаны становиться художниками.",
+            "ok": false,
+            "ex": "Ложный вывод: из универсальности языка не следует обязанность творить — автор говорит о понимании, а не о профессии."
+          },
+          {
+            "t": "Искусство не позволяет понять цивилизации, отдалённые от нас, потому что их язык непонятен.",
+            "ok": false,
+            "ex": "Противоположность тексту: именно искусство ПОЗВОЛЯЕТ узнать и понять их, язык искусства универсален."
+          }
+        ],
+        "explain": "Ловушка «лишний вывод»: из правильной посылки («язык универсален») нельзя выводить то, чего автор не говорил («все обязаны стать художниками»)."
+      },
+      {
+        "type": "choice",
+        "tag": "Найди искажение",
+        "textId": 19,
+        "title": "Текст 19. Условия дружбы",
+        "instr": "Все варианты, кроме одного, содержат искажение. Найди корректный сжатый вариант.",
+        "options": [
+          {
+            "t": "Главные условия дружбы — взаимное уважение и доверие; важны и общие нравственные ценности, а общие интересы непринципиальны для проверенной временем дружбы.",
+            "ok": true,
+            "ex": "Корректно: градация условий точно повторяет исходный текст."
+          },
+          {
+            "t": "Для дружбы достаточно общих интересов и увлечений, уважение и доверие не обязательны.",
+            "ok": false,
+            "ex": "Перевернутая градация: общие интересы НЕПРИНЦИПИАЛЬНЫ, а уважение и доверие — два ГЛАВНЫХ условия."
+          },
+          {
+            "t": "Друг не имеет права на ошибку, потому что все мы несовершенны.",
+            "ok": false,
+            "ex": "Издевательская логика: из «все мы несовершенны» сделан противоположный вывод — автор как раз ДОПУСКАЕТ ошибки друга."
+          }
+        ],
+        "explain": "Проверяй градацию условий: «главное» и «непринципиальное» нельзя менять местами — это частая ловушка в длинных перечнях."
+      },
+      {
+        "type": "choice",
+        "tag": "Найди искажение",
+        "textId": 20,
+        "title": "Текст 20. Память о войне",
+        "instr": "Все варианты, кроме одного, содержат искажение. Найди корректный сжатый вариант.",
+        "options": [
+          {
+            "t": "Память о войне должна жить, ведь главные участники истории — Люди и Время: не забывать Время — значит не забывать Людей.",
+            "ok": true,
+            "ex": "Корректно: призыв к памяти и формула взаимосвязи переданы без изменений."
+          },
+          {
+            "t": "Раз война стала историей, память о ней не нужна: главное в истории — Время, а не Люди.",
+            "ok": false,
+            "ex": "Двойное искажение: память ДОЛЖНА жить, а Люди и Время РАВНОЗНАЧНЫ — выбор «главного» противоречит формуле автора."
+          },
+          {
+            "t": "Дети войны не понимали ценности простых вещей, потому что не хотели учиться в школе.",
+            "ok": false,
+            "ex": "Выдуманная причина: они не понимали ценности вещей из-за отсутствия жизненного опыта, а «не хотели учиться» — добавленное «от себя»."
+          }
+        ],
+        "explain": "Самая опасная ловушка текста — отказ от памяти («раз война стала историей…»): автор построил финал как прямое опровержение этой мысли."
+      }
+    ]
+  },
+  {
+    "id": "pro",
+    "num": 6,
+    "title": "Компрессия PRO",
+    "short": "Компрессия PRO",
+    "desc": "Самостоятельно сжимай абзацы: счётчик слов, чек-лист и допустимые образцы с пояснениями.",
+    "color": "#FFED9B",
+    "icon": "rocket",
+    "skill": "self",
+    "theory": {
+      "points": [
+        "Сначала выдели микротему, затем выбери подходящий приём сжатия.",
+        "Прочитай свой вариант и проверь его связь с исходным текстом.",
+        "Допустимы разные формулировки; совпадение с образцом дословно не требуется."
+      ],
+      "example": {
+        "bad": "Я упал, потому что лёд был очень скользкий, как стекло.",
+        "good": "Я упал на скользком льду."
+      }
+    },
+    "tasks": [
+      {
+        "type": "write",
+        "tag": "Свободная компрессия",
+        "textId": 16,
+        "title": "Текст 16. Сожми первый абзац",
+        "instr": "Сожми абзац о неизменных вопросах поколений, сохранив оба вопроса автора.",
+        "src": "Времена меняются, приходят новые поколения, у которых, казалось бы, всё не такое, как у прежних: вкусы, интересы, жизненные цели. Но трудноразрешимые личные вопросы между тем почему-то остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?",
+        "microtopic": "Микротема: трудноразрешимые личные вопросы о любви остаются неизменными у всех поколений.",
+        "checklist": [
+          "Смысл фрагмента сохранён.",
+          "Исключены или обобщены только второстепенные подробности.",
+          "Применён хотя бы один приём сжатия.",
+          "Предложения грамматически и логически связаны."
+        ],
+        "samples": [
+          {
+            "label": "Образец 1",
+            "text": "Времена меняются: у новых поколений всё, казалось бы, не такое, как у прежних. Но трудноразрешимые личные вопросы остаются неизменными: нынешних подростков, как и их родителей в своё время, волнует всё то же — как обратить на себя внимание того, кто нравится, как отличить увлечение от настоящей любви.",
+            "tech": "Перечень из трёх элементов исключён, «почему-то» и «между тем» убраны как вводные, оба вопроса сохранены в упрощённом виде."
+          },
+          {
+            "label": "Образец 2",
+            "text": "У новых поколений всё, казалось бы, не такое, как у прежних, но личные вопросы о любви неизменны: подростков всех поколений волнует, как обратить на себя внимание и как отличить увлечение от любви.",
+            "tech": "Вопросы обобщены в упрощённой форме, «времена меняются» слито с контрастом — допустимый, более сухой вариант."
+          }
+        ]
+      },
+      {
+        "type": "write",
+        "tag": "Свободная компрессия",
+        "textId": 17,
+        "title": "Текст 17. Сожми второй абзац",
+        "instr": "Сожми абзац о зависимости от чужого мнения, сохранив все три признака и следствие.",
+        "src": "А проблемы психологические? Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. А главное, ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае. Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.",
+        "microtopic": "Микротема: неуверенность порождает зависимость от чужого мнения и делает человека нерешительным.",
+        "checklist": [
+          "Смысл фрагмента сохранён.",
+          "Исключены или обобщены только второстепенные подробности.",
+          "Применён хотя бы один приём сжатия.",
+          "Предложения грамматически и логически связаны."
+        ],
+        "samples": [
+          {
+            "label": "Образец 1",
+            "text": "Неуверенность в себе порождает постоянную зависимость от чужого мнения. Зависимому человеку неудобно: чужие оценки важнее собственных, каждый поступок он видит глазами окружающих, а главное — ждёт одобрения ото всех, от близких до случайных людей. Такой человек становится нерешительным и не может правильно оценить ситуацию.",
+            "tech": "Вводные «А проблемы психологические?» и «Представим себе» исключены, пример с трамваем обобщён до «случайных людей», все признаки сохранены."
+          },
+          {
+            "label": "Образец 2",
+            "text": "Неуверенный в себе человек зависит от чужого мнения: оценки других важнее собственных, он смотрит на себя глазами окружающих и жаждет их одобрения. Нерешительность мешает ему самостоятельно оценивать жизненные ситуации.",
+            "tech": "Пример «одобрения ото всех» сжат до «жаждет одобрения», следствие вынесено в отдельное предложение — вариант, близкий к образцу сборника."
+          }
+        ]
+      },
+      {
+        "type": "write",
+        "tag": "Свободная компрессия",
+        "textId": 18,
+        "title": "Текст 18. Сожми второй абзац",
+        "instr": "Сожми абзац о творчестве, сохранив вывод об универсальном языке искусства.",
+        "src": "Момент обращения человека к творчеству, быть может, является величайшим открытием, не имеющим себе равного в истории. Ведь через искусство каждый отдельный человек и народ в целом осмысляет свои особенности, свою жизнь, своё место в мире. Искусство позволяет соприкоснуться с личностями, народами и цивилизациями, отдалёнными от нас временем и пространством. И не просто соприкоснуться, а узнать и понять их, потому что язык искусства универсален, и именно он даёт возможность человечеству ощутить себя как единое целое.",
+        "microtopic": "Микротема: обращение к творчеству — величайшее открытие; универсальный язык искусства объединяет человечество.",
+        "checklist": [
+          "Смысл фрагмента сохранён.",
+          "Исключены или обобщены только второстепенные подробности.",
+          "Применён хотя бы один приём сжатия.",
+          "Предложения грамматически и логически связаны."
+        ],
+        "samples": [
+          {
+            "label": "Образец 1",
+            "text": "Обращение человека к творчеству — величайшее открытие в истории. Через искусство человек и народ осмысляют свои особенности и место в мире. Искусство позволяет узнать и понять цивилизации, отдалённые временем и пространством, потому что язык искусства универсален и даёт человечеству ощутить себя единым целым.",
+            "tech": "«Не имеющим себе равного» исключено как синонимичное усиление, «не просто соприкоснуться» обобщено до «узнать и понять», вывод сохранён полностью."
+          },
+          {
+            "label": "Образец 2",
+            "text": "Момент обращения к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и место в мире. Универсальный язык искусства позволяет понять далёкие цивилизации и ощутить единство человечества.",
+            "tech": "Три предложения перестроены в два, функции искусства объединены — допустимый вариант, чуть суше первого."
+          }
+        ]
+      },
+      {
+        "type": "write",
+        "tag": "Свободная компрессия",
+        "textId": 19,
+        "title": "Текст 19. Сожми второй абзац",
+        "instr": "Сожми большой абзац об условиях дружбы, сохранив градацию «главные — важные — непринципиальные».",
+        "src": "Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны, например, общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.",
+        "microtopic": "Микротема: главные условия дружбы — уважение и доверие; важны общие ценности, интересы непринципиальны.",
+        "checklist": [
+          "Смысл фрагмента сохранён.",
+          "Исключены или обобщены только второстепенные подробности.",
+          "Применён хотя бы один приём сжатия.",
+          "Предложения грамматически и логически связаны."
+        ],
+        "samples": [
+          {
+            "label": "Образец 1",
+            "text": "Для дружбы прежде всего нужно взаимное уважение: считаться с мнением друга и признавать его достоинства в словах и делах. Важно и доверие — уверенность, что друг не предаст и не обманет, хотя он имеет право на ошибку. Это два главных условия дружбы. Важны и общие нравственные ценности: тяжело дружить с человеком, чьи поступки ты считаешь недопустимыми. Общие интересы укрепляют дружбу, но для проверенной временем непринципиальны.",
+            "tech": "Вопрос-ответ упрощён в определение, длинное пояснение об уважении обобщено, риторический вопрос о недопустимых поступках сжат до утверждения, градация сохранена."
+          },
+          {
+            "label": "Образец 2",
+            "text": "Главные условия дружбы — взаимное уважение и доверие: уважать — значит считаться с мнением друга и ценить его как личность, доверять — значит быть уверенным, что он не предаст. Важны общие нравственные ценности: тяжело уважать того, кто совершает недопустимые, на твой взгляд, поступки. Общие интересы непринципиальны для проверенной временем дружбы.",
+            "tech": "Определения собраны в одно предложение через двоеточие, оговорка об ошибках обобщена в «ценить как личность» — допустимый вариант."
+          }
+        ]
+      },
+      {
+        "type": "write",
+        "tag": "Свободная компрессия",
+        "textId": 20,
+        "title": "Текст 20. Сожми первый абзац",
+        "instr": "Сожми абзац о войне как школе, сохранив причину непонимания ценности вещей.",
+        "src": "Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах, и перед ними были не тетради, а бронебойные снаряды и пулемётные ленты. Они ещё не обладали жизненным опытом и поэтому не понимали истинной ценности простых вещей, которым не придаёшь значения в повседневной мирной жизни.",
+        "microtopic": "Микротема: война — жестокая школа; дети не понимали ценности простых вещей из-за отсутствия жизненного опыта.",
+        "checklist": [
+          "Смысл фрагмента сохранён.",
+          "Исключены или обобщены только второстепенные подробности.",
+          "Применён хотя бы один приём сжатия.",
+          "Предложения грамматически и логически связаны."
+        ],
+        "samples": [
+          {
+            "label": "Образец 1",
+            "text": "Война была для детей жестокой и грубой школой: они сидели не за партами, а в мёрзлых окопах. Не имея жизненного опыта, они не понимали истинной ценности простых вещей, которым не придаёшь значения в мирной жизни.",
+            "tech": "Детали о снарядах исключены, «поэтому» перестроено в деепричастие — все опоры микротемы на месте."
+          },
+          {
+            "label": "Образец 2",
+            "text": "Война стала для детей жестокой школой: вместо парт — мёрзлые окопы, вместо тетрадей — снаряды. Они не обладали жизненным опытом и поэтому не понимали ценности простых вещей.",
+            "tech": "Контраст сохранён в полном виде, «повседневной мирной жизни» обобщено до «простых вещей» — допустимый вариант, близкий к образцу сборника."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam",
+    "num": 7,
+    "title": "Экзаменационный практикум",
+    "short": "Практикум ОГЭ",
+    "desc": "Полное сжатое изложение (от 70 слов) и блок «Стань экспертом»: оцени чужую работу по ИК1–ИК3.",
+    "color": "#BBE9F2",
+    "icon": "medal",
+    "skill": "self",
+    "theory": {
+      "points": [
+        "На экзамене текст прослушивается дважды. Здесь — письменный практикум. Изложение менее 70 слов оценивается нулём баллов.",
+        "ИК1: 2 — все микротемы сохранены; 1 — пропущена или добавлена одна; 0 — более одной. Пропущенная и добавленная микротемы учитываются отдельно.",
+        "ИК2: 2 — верное сжатие на протяжении всего текста, 1 — в двух микротемах, 0 — в одной или ни в одной. Все три приёма обязательными не являются.",
+        "ИК3: 2 — нет логических ошибок, 1 — одна или две, 0 — три и более. Всего по ИК1–ИК3 — до 6 баллов."
+      ],
+      "example": {
+        "bad": "Текст про добро. Я тоже люблю делать добро.",
+        "good": "Автор подчёркивает: добро проявляется в поступках, а не только в словах."
+      }
+    },
+    "tasks": [
+      {
+        "type": "write",
+        "tag": "Полное изложение",
+        "textId": 16,
+        "title": "Изложение по тексту 16 «Времена меняются»",
+        "instr": "Прочитай исходный текст и напиши сжатое изложение <b>не менее 70 слов</b>.",
+        "paragraphs": [
+          "Времена меняются, приходят новые поколения, у которых, казалось бы, всё не такое, как у прежних: вкусы, интересы, жизненные цели. Но трудноразрешимые личные вопросы между тем почему-то остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?",
+          "Юношеская мечта о любви – это, что бы ни говорили, прежде всего, мечта о взаимопонимании. Ведь подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию. Да и просто показать свои качества и способности перед тем, кто настроен к нему доброжелательно, кто готов его понять.",
+          "Любовь — это безусловное и безграничное доверие двоих друг к другу. Доверие, которое раскрывает в каждом всё то лучшее, на что только способна личность. Настоящая любовь непременно включает в себя дружеские отношения, но не ограничивается ими. Она всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир."
+        ],
+        "minWords": 70,
+        "microtopics": [
+          "Хотя времена и поколения меняются, трудноразрешимые личные вопросы о любви остаются неизменными у всех поколений.",
+          "Мечта о любви — прежде всего мечта о взаимопонимании: подростку нужно реализовать себя в общении, проявить сочувствие и показать свои качества перед тем, кто готов его понять.",
+          "Любовь — безграничное доверие двоих, раскрывающее лучшее в каждом; она больше дружбы, потому что только в любви мы признаём за другим полное право на всё, что составляет наш мир."
+        ],
+        "checklist": [
+          "Переданы все важные для понимания текста микротемы.",
+          "Объём — не менее 70 слов.",
+          "Один или несколько приёмов сжатия правильно применены на протяжении всего текста.",
+          "Смысл исходника и логические связи сохранены.",
+          "Не добавлены собственные мысли; лицо повествования сохранено последовательно."
+        ],
+        "samples": [
+          {
+            "label": "Вариант по присланному сборнику (для анализа; не официальный эталон ФИПИ)",
+            "text": "Времена меняются, приходят новые поколения, у которых все должно быть не так, как у прежних. Но трудноразрешимые личные вопросы остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнуют всё те же вопросы о любви.\nЮношеская мечта о любви – это мечта о взаимопонимании. Подростку нужно реализовать себя в общении со сверстниками: проявить способность к сочувствию, показать свои качества и способности перед тем, кто настроен к нему доброжелательно.\nЛюбовь — это безграничное доверие двоих друг к другу. Доверие, раскрывающее в каждом всё лучшее. Настоящая любовь всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир.",
+            "tech": "Сравни с исходником: какие мысли сохранены, что сокращено? Проверь смысл и языковые нормы. Объём: 106 слов."
+          },
+          {
+            "label": "Учебный вариант Про100",
+            "text": "Времена меняются: у новых поколений всё, казалось бы, не такое, как у прежних, но трудноразрешимые личные вопросы о любви неизменны для всех поколений.\nМечта о любви — прежде всего мечта о взаимопонимании: подростку нужно реализовать себя в общении со сверстниками — проявить сочувствие и показать свои качества перед тем, кто готов его понять.\nЛюбовь — безусловное и безграничное доверие двоих, раскрывающее в каждом всё лучшее. Она всегда больше дружбы: только в любви мы признаём за другим человеком полное право на всё, что составляет наш мир.",
+            "tech": "Вариант сжатого изложения для самопроверки. Сравни каждую микротему с исходником. Объём: 82 слов."
+          }
+        ]
+      },
+      {
+        "type": "grade",
+        "tag": "Стань экспертом",
+        "textId": 16,
+        "title": "Стань экспертом: оцени изложение по тексту 16",
+        "instr": "Прочитай учебную работу и оцени её по ИК1–ИК3. Это специально составленный пример для экспертной тренировки.",
+        "paragraphs": [
+          "Времена меняются, приходят новые поколения, у которых, казалось бы, всё не такое, как у прежних: вкусы, интересы, жизненные цели. Но трудноразрешимые личные вопросы между тем почему-то остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?",
+          "Юношеская мечта о любви – это, что бы ни говорили, прежде всего, мечта о взаимопонимании. Ведь подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию. Да и просто показать свои качества и способности перед тем, кто настроен к нему доброжелательно, кто готов его понять.",
+          "Любовь — это безусловное и безграничное доверие двоих друг к другу. Доверие, которое раскрывает в каждом всё то лучшее, на что только способна личность. Настоящая любовь непременно включает в себя дружеские отношения, но не ограничивается ими. Она всегда больше дружбы, поскольку только в любви мы признаем за другим человеком полное право на всё то, что составляет наш мир."
+        ],
+        "src": "<p>Времена меняются, приходят новые поколения, у которых, казалось бы, всё не такое, как у прежних: вкусы, интересы, жизненные цели. Но трудноразрешимые личные вопросы между тем почему-то остаются неизменными. Нынешних подростков, как и их родителей в свое время, волнует всё то же: как обратить на себя внимание того, кто тебе нравится? Как отличить увлечение от настоящей любви?</p><p>Юношеская мечта о любви – это, что бы ни говорили, прежде всего, мечта о взаимопонимании. Ведь подростку обязательно нужно реализовать себя в общении со сверстниками: проявить свою способность к сочувствию, сопереживанию. Да и просто показать свои качества и способности перед тем, кто настроен к нему доброжелательно, кто готов его понять.</p><p>Любовь — безусловное и безграничное доверие двоих, раскрывающее в каждом всё лучшее. Она всегда больше дружбы: только в любви мы признаём за другим человеком полное право на всё, что составляет наш мир.</p>",
+        "rows": [
+          {
+            "id": "ik1",
+            "label": "ИК1. Содержание изложения",
+            "hint": "все ли микротемы переданы?",
+            "right": 2,
+            "ex": "Все три смысловые части сохранены; новых микротем нет. ИК1 = 2 балла."
+          },
+          {
+            "id": "ik2",
+            "label": "ИК2. Сжатие исходного текста",
+            "hint": "в скольких микротемах применены приёмы?",
+            "right": 0,
+            "ex": "Приёмы сжатия применены в одной микротеме (3). Остальные микротемы воспроизведены без сжатия. ИК2 = 0 баллов."
+          },
+          {
+            "id": "ik3",
+            "label": "ИК3. Логичность речи",
+            "hint": "есть ли логические ошибки?",
+            "right": 2,
+            "ex": "Логических ошибок нет: последовательность мыслей соответствует исходнику. ИК3 = 2 балла."
+          }
+        ],
+        "explain": "Объём работы — 136 слов. Итог: 2 + 0 + 2 = 4 из 6 баллов по ИК1–ИК3. Сверяй каждую микротему и отдельно оценивай сжатие и логичность."
+      },
+      {
+        "type": "write",
+        "tag": "Полное изложение",
+        "textId": 17,
+        "title": "Изложение по тексту 17 «Неуверенность в себе»",
+        "instr": "Прочитай исходный текст и напиши сжатое изложение <b>не менее 70 слов</b>.",
+        "paragraphs": [
+          "Неуверенность в себе — проблема древняя, однако она привлекла внимание медиков, педагогов и психологов сравнительно недавно — в середине XX века. Именно тогда стало понятно: всё усиливающаяся неуверенность в себе может стать причиной массы неприятностей — вплоть до серьёзных заболеваний, не говоря уже о житейских проблемах.",
+          "А проблемы психологические? Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. А главное, ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае. Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.",
+          "Как же преодолеть неуверенность в себе? Одни учёные ищут ответ на этот вопрос, основываясь на физиологических процессах, другие опираются на психологию. Ясно одно — преодолеть неуверенность в себе можно лишь в случае, если человек способен правильно ставить цели, соотносить их с внешними обстоятельствами и позитивно оценивать свои результаты."
+        ],
+        "minWords": 70,
+        "microtopics": [
+          "Неуверенность в себе — древняя проблема, но внимание науки она привлекла лишь в середине XX века, когда стало понятно: она приводит к житейским проблемам и даже заболеваниям.",
+          "Неуверенность в себе порождает зависимость от чужого мнения: человек видит поступки глазами окружающих, жаждет одобрения всех и становится нерешительным.",
+          "Преодолеть неуверенность можно, если человек правильно ставит цели, соотносит их с обстоятельствами и позитивно оценивает свои результаты."
+        ],
+        "checklist": [
+          "Переданы все важные для понимания текста микротемы.",
+          "Объём — не менее 70 слов.",
+          "Один или несколько приёмов сжатия правильно применены на протяжении всего текста.",
+          "Смысл исходника и логические связи сохранены.",
+          "Не добавлены собственные мысли; лицо повествования сохранено последовательно."
+        ],
+        "samples": [
+          {
+            "label": "Вариант по присланному сборнику (для анализа; не официальный эталон ФИПИ)",
+            "text": "Неуверенность в себе — проблема древняя. Но медики, педагоги и психологи обратили на неё внимание только в середине XX века. Тогда поняли, что неуверенность в себе приводит к различным житейским проблемам и даже заболеваниям.\nВозникают и психологические трудности. Неуверенный в себе человек зависит от чужого мнения. Оценки других становятся важнее собственных. Человек всё время смотрит на себя глазами окружающих и желает их одобрения. Нерешительность мешает самостоятельной оценке жизненной ситуации.\nКак преодолеть неуверенность в себе? Одни учёные ищут ответ в физиологии, другие — в психологии. Победить неуверенность можно, если человек умеет правильно ставить цели в зависимости от обстоятельств и оценивать свои результаты.",
+            "tech": "Сравни с исходником: какие мысли сохранены, что сокращено? Проверь смысл и языковые нормы. Объём: 99 слов."
+          },
+          {
+            "label": "Учебный вариант Про100",
+            "text": "Неуверенность в себе — древняя проблема, но внимание науки она привлекла лишь в середине XX века, когда стало понятно: она может приводить к житейским проблемам и даже серьёзным заболеваниям.\nНеуверенность порождает зависимость от чужого мнения: чужие оценки важнее собственных, поступки видятся глазами окружающих, хочется одобрения ото всех — от близких до случайных людей. Такой человек становится нерешительным и не может правильно оценить ситуацию.\nПреодолеть неуверенность можно, если человек правильно ставит цели, соотносит их с обстоятельствами и позитивно оценивает свои результаты.",
+            "tech": "Вариант сжатого изложения для самопроверки. Сравни каждую микротему с исходником. Объём: 78 слов."
+          }
+        ]
+      },
+      {
+        "type": "grade",
+        "tag": "Стань экспертом",
+        "textId": 17,
+        "title": "Стань экспертом: оцени изложение по тексту 17",
+        "instr": "Прочитай учебную работу и оцени её по ИК1–ИК3. Это специально составленный пример для экспертной тренировки.",
+        "paragraphs": [
+          "Неуверенность в себе — проблема древняя, однако она привлекла внимание медиков, педагогов и психологов сравнительно недавно — в середине XX века. Именно тогда стало понятно: всё усиливающаяся неуверенность в себе может стать причиной массы неприятностей — вплоть до серьёзных заболеваний, не говоря уже о житейских проблемах.",
+          "А проблемы психологические? Ведь неуверенность в себе может послужить почвой постоянной зависимости от чужого мнения. Представим себе, как неудобно чувствует себя зависимый: чужие оценки кажутся ему гораздо более важными и значимыми, чем собственные; каждый свой поступок он видит прежде всего глазами окружающих. А главное, ему хочется одобрения ото всех, начиная с близких и заканчивая пассажирами в трамвае. Такой человек становится нерешительным и не может правильно оценить жизненную ситуацию.",
+          "Как же преодолеть неуверенность в себе? Одни учёные ищут ответ на этот вопрос, основываясь на физиологических процессах, другие опираются на психологию. Ясно одно — преодолеть неуверенность в себе можно лишь в случае, если человек способен правильно ставить цели, соотносить их с внешними обстоятельствами и позитивно оценивать свои результаты."
+        ],
+        "src": "<p>Неуверенность в себе — древняя проблема, но внимание науки она привлекла лишь в середине XX века, когда стало понятно: она может приводить к житейским проблемам и даже серьёзным заболеваниям.</p><p>Неуверенность порождает зависимость от чужого мнения: чужие оценки важнее собственных, поступки видятся глазами окружающих, хочется одобрения ото всех — от близких до случайных людей. Такой человек становится нерешительным и не может правильно оценить ситуацию.</p><p>Преодолеть неуверенность можно, если человек правильно ставит цели, соотносит их с обстоятельствами и позитивно оценивает свои результаты.</p>",
+        "rows": [
+          {
+            "id": "ik1",
+            "label": "ИК1. Содержание изложения",
+            "hint": "все ли микротемы переданы?",
+            "right": 2,
+            "ex": "Все три смысловые части сохранены; новых микротем нет. ИК1 = 2 балла."
+          },
+          {
+            "id": "ik2",
+            "label": "ИК2. Сжатие исходного текста",
+            "hint": "в скольких микротемах применены приёмы?",
+            "right": 2,
+            "ex": "Все три микротемы сжаты: устранены повторы и отдельные поясняющие детали, упрощены конструкции. Смысл сохранён. ИК2 = 2 балла."
+          },
+          {
+            "id": "ik3",
+            "label": "ИК3. Логичность речи",
+            "hint": "есть ли логические ошибки?",
+            "right": 2,
+            "ex": "Логических ошибок нет: последовательность мыслей соответствует исходнику. ИК3 = 2 балла."
+          }
+        ],
+        "explain": "Объём работы — 78 слов. Итог: 2 + 2 + 2 = 6 из 6 баллов по ИК1–ИК3. Сверяй каждую микротему и отдельно оценивай сжатие и логичность."
+      },
+      {
+        "type": "write",
+        "tag": "Полное изложение",
+        "textId": 18,
+        "title": "Изложение по тексту 18 «Что такое искусство»",
+        "instr": "Прочитай исходный текст и напиши сжатое изложение <b>не менее 70 слов</b>.",
+        "paragraphs": [
+          "Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет, конечно. Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это мораль и безнравственность, это познание мира и человека. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+          "Момент обращения человека к творчеству, быть может, является величайшим открытием, не имеющим себе равного в истории. Ведь через искусство каждый отдельный человек и народ в целом осмысляет свои особенности, свою жизнь, своё место в мире. Искусство позволяет соприкоснуться с личностями, народами и цивилизациями, отдалёнными от нас временем и пространством. И не просто соприкоснуться, а узнать и понять их, потому что язык искусства универсален, и именно он даёт возможность человечеству ощутить себя как единое целое.",
+          "Вот почему ещё с глубокой древности сформировалось отношение к искусству не как к развлечению или забаве, а как к могучей силе, способной не только запечатлеть образ времени и человека, но и передать его потомкам."
+        ],
+        "minWords": 70,
+        "microtopics": [
+          "Определить искусство одной формулой нельзя: оно многогранно; в искусстве человек создаёт свой образ, способный остаться после него как след в истории.",
+          "Обращение человека к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и, благодаря универсальному языку искусства, понимают другие цивилизации, ощущая единство человечества.",
+          "Ещё с глубокой древности искусство воспринимают не как развлечение, а как могучую силу, способную запечатлеть образ времени и человека и передать его потомкам."
+        ],
+        "checklist": [
+          "Переданы все важные для понимания текста микротемы.",
+          "Объём — не менее 70 слов.",
+          "Один или несколько приёмов сжатия правильно применены на протяжении всего текста.",
+          "Смысл исходника и логические связи сохранены.",
+          "Не добавлены собственные мысли; лицо повествования сохранено последовательно."
+        ],
+        "samples": [
+          {
+            "label": "Вариант по присланному сборнику (для анализа; не официальный эталон ФИПИ)",
+            "text": "Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет. Искусство — это понятие многогранное. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.\nМомент обращения человека к творчеству является величайшим открытием. Ведь через искусство отдельный человек и народ в целом осмысляет свою жизнь, соприкасается с личностями, цивилизациями, отдалёнными от нас временем и пространством, понимает их, потому что язык искусства даёт возможность человечеству ощутить себя как единое целое.\nВот почему ещё с древности сформировалось отношение к искусству как к силе, способной запечатлеть образ времени и человека, передать его потомкам.",
+            "tech": "Сравни с исходником: какие мысли сохранены, что сокращено? Проверь смысл и языковые нормы. Объём: 102 слов."
+          },
+          {
+            "label": "Учебный вариант Про100",
+            "text": "Определить искусство одной исчерпывающей формулой нельзя — это понятие многогранное: в искусстве человек создаёт свой образ, способный существовать вне него и остаться после него как след в истории.\nОбращение человека к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и место в мире, узнают и понимают цивилизации, отдалённые временем и пространством, — язык искусства универсален и позволяет человечеству ощутить себя единым целым.\nПоэтому ещё с древности искусство воспринимают как могучую силу, способную запечатлеть образ времени и человека и передать его потомкам.",
+            "tech": "Вариант сжатого изложения для самопроверки. Сравни каждую микротему с исходником. Объём: 82 слов."
+          }
+        ]
+      },
+      {
+        "type": "grade",
+        "tag": "Стань экспертом",
+        "textId": 18,
+        "title": "Стань экспертом: оцени изложение по тексту 18",
+        "instr": "Прочитай учебную работу и оцени её по ИК1–ИК3. Это специально составленный пример для экспертной тренировки.",
+        "paragraphs": [
+          "Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет, конечно. Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это мораль и безнравственность, это познание мира и человека. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.",
+          "Момент обращения человека к творчеству, быть может, является величайшим открытием, не имеющим себе равного в истории. Ведь через искусство каждый отдельный человек и народ в целом осмысляет свои особенности, свою жизнь, своё место в мире. Искусство позволяет соприкоснуться с личностями, народами и цивилизациями, отдалёнными от нас временем и пространством. И не просто соприкоснуться, а узнать и понять их, потому что язык искусства универсален, и именно он даёт возможность человечеству ощутить себя как единое целое.",
+          "Вот почему ещё с глубокой древности сформировалось отношение к искусству не как к развлечению или забаве, а как к могучей силе, способной не только запечатлеть образ времени и человека, но и передать его потомкам."
+        ],
+        "src": "<p>Можно ли одной исчерпывающей формулой определить, что такое искусство? Нет, конечно. Искусство — это очарование и колдовство, это выявление смешного и трагедийного, это мораль и безнравственность, это познание мира и человека. В искусстве человек создаёт свой образ как нечто отдельное, способное существовать вне его самого и остаться после него как его след в истории.</p><p>Обращение человека к творчеству — величайшее открытие: через искусство человек и народ осмысляют свою жизнь и место в мире, узнают и понимают цивилизации, отдалённые временем и пространством, — язык искусства универсален и позволяет человечеству ощутить себя единым целым.</p>",
+        "rows": [
+          {
+            "id": "ik1",
+            "label": "ИК1. Содержание изложения",
+            "hint": "все ли микротемы переданы?",
+            "right": 1,
+            "ex": "Пропущена третья микротема: «Ещё с глубокой древности искусство воспринимают не как развлечение, а как могучую силу, способную запечатлеть образ времени и человека и передать его потомкам.». Новых микротем нет. ИК1 = 1 балл."
+          },
+          {
+            "id": "ik2",
+            "label": "ИК2. Сжатие исходного текста",
+            "hint": "в скольких микротемах применены приёмы?",
+            "right": 0,
+            "ex": "Приёмы сжатия применены в одной микротеме (2). Остальная микротема пропущена либо сохранена без сжатия. ИК2 = 0 баллов."
+          },
+          {
+            "id": "ik3",
+            "label": "ИК3. Логичность речи",
+            "hint": "есть ли логические ошибки?",
+            "right": 2,
+            "ex": "Логических ошибок нет: последовательность мыслей соответствует исходнику. ИК3 = 2 балла."
+          }
+        ],
+        "explain": "Объём работы — 89 слов. Итог: 1 + 0 + 2 = 3 из 6 баллов по ИК1–ИК3. Сверяй каждую микротему и отдельно оценивай сжатие и логичность."
+      },
+      {
+        "type": "write",
+        "tag": "Полное изложение",
+        "textId": 19,
+        "title": "Изложение по тексту 19 «Дружба лежит в сердце»",
+        "instr": "Прочитай исходный текст и напиши сжатое изложение <b>не менее 70 слов</b>.",
+        "paragraphs": [
+          "Дружба — это не что-то внешнее. Дружба лежит глубоко в сердце. Нельзя заставить себя быть другом кому-то или заставить кого-то быть твоим другом.",
+          "Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны, например, общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.",
+          "Дружеские чувства не зависят от возраста. Они могут быть очень сильными и приносить человеку множество переживаний. Но без дружбы жизнь немыслима."
+        ],
+        "minWords": 70,
+        "microtopics": [
+          "Дружба — не что-то внешнее, она лежит глубоко в сердце: нельзя заставить себя или другого дружить.",
+          "Главные условия дружбы — взаимное уважение и доверие; важны и общие нравственные ценности, а общие интересы непринципиальны для проверенной временем дружбы.",
+          "Дружеские чувства не зависят от возраста и могут быть очень сильными; без дружбы жизнь немыслима."
+        ],
+        "checklist": [
+          "Переданы все важные для понимания текста микротемы.",
+          "Объём — не менее 70 слов.",
+          "Один или несколько приёмов сжатия правильно применены на протяжении всего текста.",
+          "Смысл исходника и логические связи сохранены.",
+          "Не добавлены собственные мысли; лицо повествования сохранено последовательно."
+        ],
+        "samples": [
+          {
+            "label": "Вариант по присланному сборнику (для анализа; не официальный эталон ФИПИ)",
+            "text": "Дружба — это не что-то внешнее, она лежит глубоко в сердце. Нельзя заставить себя или другого дружить.\nДля дружбы нужно взаимоуважение. Уважать — значит считаться с мнением друга, проявляя это в словах и поступках. Другу нужно знать, что его ценят как личность и помогают ему не только из чувства долга. Важно и доверие — уверенность в искренности и верности друга. Друг имеет право на ошибку. У друзей должны быть одинаковые моральные ценности: сложно уважать человека, совершающего безнравственные, с твоей точки зрения, поступки. Часто у друзей есть общие интересы, но это не главное для проверенных временем отношений.\nСила дружеских чувств не зависит от возраста. Без дружбы жизнь немыслима.",
+            "tech": "Сравни с исходником: какие мысли сохранены, что сокращено? Проверь смысл и языковые нормы. Объём: 104 слов."
+          },
+          {
+            "label": "Учебный вариант Про100",
+            "text": "Дружба — не что-то внешнее: она лежит глубоко в сердце, и нельзя заставить себя или другого дружить.\nГлавные условия дружбы — взаимное уважение и доверие: уважать — значит считаться с мнением друга и признавать его достоинства в словах и делах; доверять — значит быть уверенным, что друг не предаст, хотя он имеет право на ошибку. Важны и общие нравственные ценности: тяжело дружить с тем, кто совершает недопустимые, на твой взгляд, поступки. Общие интересы непринципиальны для проверенной временем дружбы.\nДружеские чувства не зависят от возраста: без дружбы жизнь немыслима.",
+            "tech": "Вариант сжатого изложения для самопроверки. Сравни каждую микротему с исходником. Объём: 84 слов."
+          }
+        ]
+      },
+      {
+        "type": "grade",
+        "tag": "Стань экспертом",
+        "textId": 19,
+        "title": "Стань экспертом: оцени изложение по тексту 19",
+        "instr": "Прочитай учебную работу и оцени её по ИК1–ИК3. Это специально составленный пример для экспертной тренировки.",
+        "paragraphs": [
+          "Дружба — это не что-то внешнее. Дружба лежит глубоко в сердце. Нельзя заставить себя быть другом кому-то или заставить кого-то быть твоим другом.",
+          "Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны, например, общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.",
+          "Дружеские чувства не зависят от возраста. Они могут быть очень сильными и приносить человеку множество переживаний. Но без дружбы жизнь немыслима."
+        ],
+        "src": "<p>Дружба — не что-то внешнее: она лежит глубоко в сердце, и нельзя заставить себя или другого дружить.</p><p>Для дружбы нужно очень многое. Прежде всего — взаимное уважение. Что означает уважать своего друга? Это значит считаться с его мнением и признавать его положительные черты. Уважение проявляется в словах и делах. Друг, к которому проявляется уважение, чувствует, что его ценят как личность, уважают его достоинства и помогают ему не только лишь из чувства долга. В дружбе важно доверие, то есть уверенность в искренности друга, в том, что он не предаст и не обманет. Конечно, друг может совершать ошибки. Но ведь все мы несовершенны. Это два основных и главных условия для дружбы. Кроме этого, для дружбы важны, например, общие нравственные ценности. Людям, которые по-разному смотрят на то, что есть добро, а что зло, будет тяжело быть друзьями. Причина простая: сможем ли мы проявлять к другу глубокое уважение и, возможно, доверие, если видим, что он совершает поступки недопустимые, по нашему мнению, и считает это нормой. Укрепляют дружбу и общие интересы или увлечения. Однако для дружбы, которая существует давно и проверена временем, это не принципиально.</p><p>Дружеские чувства не зависят от возраста: без дружбы жизнь немыслима.</p>",
+        "rows": [
+          {
+            "id": "ik1",
+            "label": "ИК1. Содержание изложения",
+            "hint": "все ли микротемы переданы?",
+            "right": 2,
+            "ex": "Все три смысловые части сохранены; новых микротем нет. ИК1 = 2 балла."
+          },
+          {
+            "id": "ik2",
+            "label": "ИК2. Сжатие исходного текста",
+            "hint": "в скольких микротемах применены приёмы?",
+            "right": 1,
+            "ex": "Приёмы сжатия применены в двух микротемах (1, 3). Остальные микротемы воспроизведены без сжатия. ИК2 = 1 балл."
+          },
+          {
+            "id": "ik3",
+            "label": "ИК3. Логичность речи",
+            "hint": "есть ли логические ошибки?",
+            "right": 2,
+            "ex": "Логических ошибок нет: последовательность мыслей соответствует исходнику. ИК3 = 2 балла."
+          }
+        ],
+        "explain": "Объём работы — 188 слов. Итог: 2 + 1 + 2 = 5 из 6 баллов по ИК1–ИК3. Сверяй каждую микротему и отдельно оценивай сжатие и логичность."
+      },
+      {
+        "type": "write",
+        "tag": "Полное изложение",
+        "textId": 20,
+        "title": "Изложение по тексту 20 «Дети и война»",
+        "instr": "Прочитай исходный текст и напиши сжатое изложение <b>не менее 70 слов</b>.",
+        "paragraphs": [
+          "Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах, и перед ними были не тетради, а бронебойные снаряды и пулемётные ленты. Они ещё не обладали жизненным опытом и поэтому не понимали истинной ценности простых вещей, которым не придаёшь значения в повседневной мирной жизни.",
+          "Война наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли по-детски радоваться весеннему журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.",
+          "Хотя война и стала уже историей, но память о ней должна жить, ведь главные участники истории — это Люди и Время. Не забывать Время — это значит не забывать Людей, не забывать Людей — это значит не забывать Время."
+        ],
+        "minWords": 70,
+        "microtopics": [
+          "Война была для детей жестокой и грубой школой: они не понимали ценности простых вещей, потому что не обладали жизненным опытом.",
+          "Война наполнила душевный опыт детей до предела; вернувшиеся сохранили чистый мир, веру и надежду, став непримиримее к несправедливости и добрее к добру.",
+          "Память о войне должна жить, ведь главные участники истории — Люди и Время: не забывать Время — значит не забывать Людей."
+        ],
+        "checklist": [
+          "Переданы все важные для понимания текста микротемы.",
+          "Объём — не менее 70 слов.",
+          "Один или несколько приёмов сжатия правильно применены на протяжении всего текста.",
+          "Смысл исходника и логические связи сохранены.",
+          "Не добавлены собственные мысли; лицо повествования сохранено последовательно."
+        ],
+        "samples": [
+          {
+            "label": "Вариант по присланному сборнику (для анализа; не официальный эталон ФИПИ)",
+            "text": "Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах. Они не понимали истинной ценности простых вещей, которым не придаёшь значения в мирной жизни, потому что не обладали жизненным опытом.\nВойна наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли с нежностью хранить в душе тепло ушедшей юности. Вернувшиеся с войны сумели сохранить в себе чистый мир, веру и надежду, стали непримиримее к несправедливости, добрее к добру.\nПамять о войне должна жить, ведь главные участники истории — Люди и Время. Не забывать Время — значит не забывать Людей, не забывать Людей — значит не забывать Время.",
+            "tech": "Сравни с исходником: какие мысли сохранены, что сокращено? Проверь смысл и языковые нормы. Объём: 107 слов."
+          },
+          {
+            "label": "Учебный вариант Про100",
+            "text": "Война была для детей жестокой и грубой школой: вместо парт — мёрзлые окопы, вместо тетрадей — бронебойные снаряды. Не имея жизненного опыта, они не понимали ценности простых вещей, которых в мирной жизни не замечаешь.\nВойна наполнила их душевный опыт до предела: они могли плакать не от горя, а от ненависти и хранили в душе тепло ушедшей юности. Вернувшиеся сумели сохранить чистый мир, веру и надежду, став непримиримее к несправедливости и добрее к добру.\nПамять о войне должна жить, ведь главные участники истории — Люди и Время: не забывать Время — значит не забывать Людей, и наоборот.",
+            "tech": "Вариант сжатого изложения для самопроверки. Сравни каждую микротему с исходником. Объём: 92 слов."
+          }
+        ]
+      },
+      {
+        "type": "grade",
+        "tag": "Стань экспертом",
+        "textId": 20,
+        "title": "Стань экспертом: оцени изложение по тексту 20",
+        "instr": "Прочитай учебную работу и оцени её по ИК1–ИК3. Это специально составленный пример для экспертной тренировки.",
+        "paragraphs": [
+          "Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах, и перед ними были не тетради, а бронебойные снаряды и пулемётные ленты. Они ещё не обладали жизненным опытом и поэтому не понимали истинной ценности простых вещей, которым не придаёшь значения в повседневной мирной жизни.",
+          "Война наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли по-детски радоваться весеннему журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.",
+          "Хотя война и стала уже историей, но память о ней должна жить, ведь главные участники истории — это Люди и Время. Не забывать Время — это значит не забывать Людей, не забывать Людей — это значит не забывать Время."
+        ],
+        "src": "<p>Война была для детей жестокой и грубой школой. Они сидели не за партами, а в мёрзлых окопах, и перед ними были не тетради, а бронебойные снаряды и пулемётные ленты. Они ещё не обладали жизненным опытом и поэтому не понимали истинной ценности простых вещей, которым не придаёшь значения в повседневной мирной жизни.</p><p>Война наполнила их душевный опыт до предела. Они могли плакать не от горя, а от ненависти, могли по-детски радоваться весеннему журавлиному клину, как никогда не радовались ни до войны, ни после войны, с нежностью хранить в душе тепло ушедшей юности. Те, кто остался в живых, вернулись с войны, сумев сохранить в себе чистый, лучезарный мир, веру и надежду, став непримиримее к несправедливости, добрее к добру.</p><p>Хотя война и стала уже историей, но память о ней должна жить, ведь главные участники истории — это Люди и Время. Не забывать Время — это значит не забывать Людей, не забывать Людей — это значит не забывать Время.</p>",
+        "rows": [
+          {
+            "id": "ik1",
+            "label": "ИК1. Содержание изложения",
+            "hint": "все ли микротемы переданы?",
+            "right": 2,
+            "ex": "Все три смысловые части сохранены; новых микротем нет. ИК1 = 2 балла."
+          },
+          {
+            "id": "ik2",
+            "label": "ИК2. Сжатие исходного текста",
+            "hint": "в скольких микротемах применены приёмы?",
+            "right": 0,
+            "ex": "Исходные фрагменты воспроизведены без сжатия. ИК2 = 0 баллов."
+          },
+          {
+            "id": "ik3",
+            "label": "ИК3. Логичность речи",
+            "hint": "есть ли логические ошибки?",
+            "right": 2,
+            "ex": "Логических ошибок нет: последовательность мыслей соответствует исходнику. ИК3 = 2 балла."
+          }
+        ],
+        "explain": "Объём работы — 152 слов. Итог: 2 + 0 + 2 = 4 из 6 баллов по ИК1–ИК3. Сверяй каждую микротему и отдельно оценивай сжатие и логичность."
+      }
+    ]
+  }
+];
+
+const LS_KEY='pro100-lab-oge1-v04-rev2';
+const TOTAL_TASKS=STATIONS.reduce((n,s)=>n+s.tasks.length,0);
+// Распределяем правильные ответы по разным позициям, сохраняя пары ответ–пояснение.
+function rotateOptions(options){
+  const copy=options.slice();
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+  return copy;
+}
+STATIONS.forEach(s=>s.tasks.forEach(t=>{
+  if(t.options) t.options=rotateOptions(t.options);
+  if(t.blocks) t.blocks.forEach(b=>b.options=rotateOptions(b.options));
+}));
+
+const SKILLS=[
+  {id:'detect',     name:'Выделение главного',   stations:['detect'],        color:'#8ED2E3', tip:'Тренируйся на станции «Смысловой детектив»: отделяй мысль автора от примеров и подробностей.'},
+  {id:'exclude',    name:'Исключение',           stations:['exclude'],       color:'#9BD39A', tip:'Вернись в «Лабораторию исключения»: вычеркивай описания, повторы и вводные слова, не трогая основу.'},
+  {id:'generalize', name:'Обобщение',            stations:['generalize'],    color:'#BAAAD7', tip:'Повтори «Лабораторию обобщения»: заменяй ряды однородных членов одним точным словом.'},
+  {id:'simplify',   name:'Упрощение',            stations:['simplify'],      color:'#FFB583', tip:'Загляни в «Лабораторию упрощения»: придаточные превращай в обороты, сложные предложения — в простые.'},
+  {id:'errors',     name:'Выявление ошибок',     stations:['detector'],      color:'#F2A9C4', tip:'Поработай со станцией «Ловушки компрессии»: сверяй сжатый текст с исходником — мысли, смысл, приёмы, логика.'},
+  {id:'exam',       name:'Экзаменационный анализ', stations:['exam'], color:'#F2D06B', tip:'Повтори определение микротем и применение критериев ИК1–ИК3.'}
+];
+
+/* ---------- Хранилище ---------- */
+function blankState(mode='train'){
+  const st={};
+  STATIONS.forEach(s=>{st[s.id]={res:s.tasks.map(()=>null),draft:s.tasks.map(()=>''),checks:s.tasks.map(()=>[]),attempt:s.tasks.map(()=>false),done:false};});
+  return {v:4,mode,cur:{s:null,t:0},st};
+}
+let state=blankState();
+let storageOK=true;
+const memoryState={};
+function loadState(requested){
+  let mode=requested;
+  try {if(!mode)mode=localStorage.getItem(LS_KEY+'-mode');}catch(e){storageOK=false;}
+  mode=mode==='exam'?'exam':'train';
+  state=blankState(mode);
+  try{
+    const raw=localStorage.getItem(LS_KEY+'-'+mode);
+    const parsed=raw?JSON.parse(raw):memoryState[mode];
+    if(parsed&&parsed.v===4&&parsed.mode===mode&&STATIONS.every(s=>{const x=parsed.st&&parsed.st[s.id];return x&&['res','draft','checks','attempt'].every(k=>Array.isArray(x[k])&&x[k].length===s.tasks.length);})){state=parsed;}
+  }catch(e){storageOK=false;if(memoryState[mode])state=memoryState[mode];}
+}
+function saveState(){
+  memoryState[state.mode]=JSON.parse(JSON.stringify(state));
+  try{localStorage.setItem(LS_KEY+'-'+state.mode,JSON.stringify(state));localStorage.setItem(LS_KEY+'-mode',state.mode);}catch(e){storageOK=false;}
+}
+
+/* ---------- Утилиты ---------- */
+function $(sel){ return document.querySelector(sel); }
+function el(tag,cls,html){
+  const d=document.createElement(tag);
+  if(cls) d.className=cls;
+  if(html!==undefined && html!==null) d.innerHTML=html;
+  return d;
+}
+function countWords(text){
+  if(!text)return 0;
+  const clean=text.replace(/(?:\p{Lu}\.\s*){1,2}(?=\p{Lu}\p{Ll})/gu,'');
+  return clean.trim().split(/\s+/u).filter(w=>/\p{L}/u.test(w)).length;
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function stationById(id){ return STATIONS.find(s=>s.id===id); }
+function doneTasksCount(){
+  let n=0;
+  STATIONS.forEach(s=>{ state.st[s.id].res.forEach(r=>{ if(r!==null) n++; }); });
+  return n;
+}
+function isExamMode(){ return state.mode==='exam'; }
+
+/* ---------- Навигация по экранам ---------- */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(sc=>sc.classList.remove('active'));
+  $('#screen-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgress();
+}
+function updateProgress(){
+  const pct=Math.round(doneTasksCount()/TOTAL_TASKS*100);
+  $('#progressFill').style.width=pct+'%';
+  $('#progressLabel').textContent=pct+'%';
+  $('#progressWrap').setAttribute('aria-valuenow',String(pct));
+}
+
+/* ---------- Режимы ---------- */
+function renderModeButtons(){
+  const train=$('#modeTrain'), exam=$('#modeExam');
+  train.classList.toggle('active',state.mode==='train');
+  exam.classList.toggle('active',state.mode==='exam');
+  train.setAttribute('aria-pressed',String(state.mode==='train'));
+  exam.setAttribute('aria-pressed',String(state.mode==='exam'));
+}
+function setMode(mode){
+  if(state.mode===mode) return;
+  saveState(); loadState(mode); saveState(); renderHome(); updateProgress();
+  toast(mode==='exam'?'Режим самостоятельной проверки: подсказки откроются после выполнения.':'Режим обучения: шпаргалки и опоры доступны сразу.');
+}
+
+/* ---------- Главная: карта станций ---------- */
+function renderHome(){
+  const grid=$('#stationsGrid');
+  grid.innerHTML='';
+  STATIONS.forEach(s=>{
+    const st=state.st[s.id];
+    const doneN=st.res.filter(r=>r!==null).length;
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='station-card';
+    card.setAttribute('aria-label',s.title+'. Пройдено '+doneN+' из '+s.tasks.length);
+    const badge=st.done
+      ? '<span class="station-badge done">Пройдено</span>'
+      : '<span class="station-badge">'+doneN+'/'+s.tasks.length+'</span>';
+    card.innerHTML=
+      '<div class="station-top">'+
+        '<span class="station-icon" style="background:'+s.color+'">'+ICONS[s.icon]+'</span>'+badge+
+      '</div>'+
+      '<h3>'+s.num+'. '+s.title+'</h3>'+
+      '<p>'+s.desc+'</p>'+
+      '<div class="station-meta"><span>Станция '+s.num+' из 7</span><span class="arrow">→</span></div>';
+    card.addEventListener('click',()=>openStation(s.id));
+    grid.appendChild(card);
+  });
+  renderModeButtons();
+}
+
+/* ---------- Экран станции ---------- */
+function openStation(id,taskIndex){
+  state.cur.s=id;
+  const s=stationById(id);
+  if(taskIndex===undefined){
+    const firstNull=state.st[id].res.indexOf(null);
+    taskIndex=firstNull===-1?0:firstNull;
+  }
+  state.cur.t=taskIndex;
+  saveState();
+
+  $('#stationHead').innerHTML=
+    '<span class="station-icon" style="background:'+s.color+'">'+ICONS[s.icon]+'</span>'+
+    '<div class="station-head-text"><h2>'+s.title+'</h2><p>Станция '+s.num+' из 7 · '+s.tasks.length+' заданий</p></div>';
+
+  const dots=$('#stepsDots');
+  dots.innerHTML='';
+  s.tasks.forEach((tk,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='step-dot'; b.textContent=i+1;
+    b.setAttribute('aria-label','Задание '+(i+1));
+    const r=state.st[s.id].res[i];
+    if(i===taskIndex) b.classList.add('current');
+    else if(r===true||r==='self') b.classList.add('ok');
+    else if(r===false) b.classList.add('err');
+    b.addEventListener('click',()=>openStation(id,i));
+    dots.appendChild(b);
+  });
+  const lbl=el('span','steps-label','Задание '+(taskIndex+1)+' из '+s.tasks.length);
+  dots.appendChild(lbl);
+
+  const theory=$('#theoryBlock');
+  if(isExamMode()){ theory.style.display='none'; }
+  else{ theory.style.display=''; renderTheory(s); }
+  renderTask();
+  showScreen('station');
+}
+function renderTheory(s){
+  const body=$('#theoryBody');
+  let html='<ul>'+s.theory.points.map(p=>'<li>'+p+'</li>').join('')+'</ul>';
+  html+='<div class="theory-example"><div><b>БЫЛО</b>'+s.theory.example.bad+'</div><div><b>СТАЛО</b>'+s.theory.example.good+'</div></div>';
+  body.innerHTML=html;
+}
+
+/* ---------- Отрисовка задания ---------- */
+let taskCtx=null;
+function renderTask(){
+  const s=stationById(state.cur.s);
+  const task=s.tasks[state.cur.t];
+  const card=$('#taskCard');
+  $('#feedbackBox').className='feedback'; $('#feedbackBox').innerHTML='';
+  $('#taskActions').innerHTML='';
+  card.innerHTML='';
+  taskCtx={answered:false, firstTryUsed:state.st[s.id].attempt[state.cur.t]};
+
+  card.appendChild(el('span','task-tag',task.tag));
+  card.appendChild(el('h3','task-title',task.title));
+  card.appendChild(el('p','task-instr',task.instr));
+
+  if(task.type==='classify') engineClassify(card,task);
+  else if(task.type==='choice') engineChoice(card,task);
+  else if(task.type==='delete') engineDelete(card,task);
+  else if(task.type==='micro') engineMicro(card,task);
+  else if(task.type==='grade') engineGrade(card,task);
+  else if(task.type==='write') engineWrite(card,task);
+}
+
+
+/* ---------- Общие помощники движков ---------- */
+function firstTryFailed(){ taskCtx.firstTryUsed=true; state.st[state.cur.s].attempt[state.cur.t]=true; saveState(); }
+function completeTask(){
+  const s=stationById(state.cur.s), i=state.cur.t, st=state.st[s.id];
+  if(st.res[i]===null){
+    st.res[i]=s.tasks[i].type==='write'?'self':!taskCtx.firstTryUsed;
+    if(st.res.every(r=>r!==null)) st.done=true;
+  }
+  saveState(); updateProgress();
+}
+function showFeedback(kind,title,html){
+  const fb=$('#feedbackBox');
+  fb.className='feedback show '+kind;
+  fb.innerHTML='<h4>'+(kind==='ok'?ICONS.check+' ':(kind==='bad'?ICONS.cross+' ':''))+title+'</h4>'+(html||'');
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function clearActions(){ $('#taskActions').innerHTML=''; }
+function addActionButton(label,icon,cls,fn){
+  const b=document.createElement('button');
+  b.type='button'; b.className='btn '+(cls||'btn-primary');
+  b.innerHTML=label+(icon||'');
+  b.addEventListener('click',fn);
+  $('#taskActions').appendChild(b);
+  return b;
+}
+function finishActions(){
+  clearActions();
+  const s=stationById(state.cur.s), i=state.cur.t, isLast=i===s.tasks.length-1;
+  addActionButton(isLast?'Завершить станцию ':'Дальше ',ICONS.arrowR,'btn-primary',()=>{
+    if(isLast){
+      if(state.st[s.id].done) toast('Станция «'+s.short+'» пройдена!');
+      renderHome(); showScreen('home');
+    }else openStation(s.id,i+1);
+  });
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+function srcBlock(task,label){
+  let html='';
+  if(task.paragraphs){
+    html='<div class="src-text"><span class="lbl">'+(label||'Исходный текст')+'</span>'+
+      task.paragraphs.map(p=>'<p>'+p+'</p>').join('')+'</div>';
+  }else if(task.src){
+    html='<div class="src-text"><span class="lbl">'+(label||'Текст')+'</span>'+task.src+'</div>';
+  }
+  return html;
+}
+function refreshDots(){
+  const s=stationById(state.cur.s);
+  document.querySelectorAll('#stepsDots .step-dot').forEach((d,i)=>{
+    d.classList.remove('ok','err','current');
+    const r=state.st[s.id].res[i];
+    if(i===state.cur.t) d.classList.add('current');
+    else if(r===true||r==='self') d.classList.add('ok');
+    else if(r===false) d.classList.add('err');
+  });
+}
+
+/* ---------- Движок: классификация фрагментов ---------- */
+function engineClassify(card,task){
+  const box=el('div','frags');
+  const fragBtns=[];
+  task.frags.forEach((f,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='frag'; b.textContent=f.t;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{
+      if(taskCtx.answered) return;
+      b.classList.toggle('sel-main');
+      b.setAttribute('aria-pressed',b.classList.contains('sel-main')?'true':'false');
+    });
+    box.appendChild(b); fragBtns.push(b);
+  });
+  card.appendChild(box);
+  const legend=el('div','frags-legend',
+    '<span><i class="legend-swatch" style="background:var(--mint)"></i>отмечено как главное</span>'+
+    '<span><i class="legend-swatch" style="background:var(--paper)"></i>второстепенное — не отмечаем</span>');
+  card.appendChild(legend);
+
+  clearActions();
+  addActionButton('Проверить',ICONS.check,'btn-primary',()=>{
+    if(taskCtx.answered) return;
+    const missed=[], wrong=[];
+    task.frags.forEach((f,i)=>{
+      const sel=fragBtns[i].classList.contains('sel-main');
+      if(f.role==='main'&&!sel) missed.push(f.t.trim());
+      if(f.role!=='main'&&sel) wrong.push(f.t.trim());
+    });
+    if(missed.length===0&&wrong.length===0){
+      taskCtx.answered=true;
+      fragBtns.forEach((b,i)=>{
+        b.disabled=true;
+        if(task.frags[i].role==='main'){ b.classList.remove('sel-main'); b.classList.add('ok-final'); }
+      });
+      completeTask(); refreshDots();
+      showFeedback('ok','Точно! Главное найдено','<p>'+task.explain+'</p>');
+      finishActions();
+    }else{
+      firstTryFailed();
+      let html='<ul>';
+      missed.forEach(t=>{ html+='<li>Это <b>главное</b>, его нельзя пропускать: «'+t+'»</li>'; });
+      wrong.forEach(t=>{ html+='<li>Это <b>второстепенная деталь</b>: «'+t+'»</li>'; });
+      html+='</ul><p style="margin-top:8px">Исправь выделение и нажми «Проверить» ещё раз.</p>';
+      showFeedback('bad','Пока не всё верно',html);
+    }
+  });
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+
+/* ---------- Движок: выбор варианта ---------- */
+function engineChoice(card,task){
+  if(task.src) card.insertAdjacentHTML('beforeend',srcBlock(task));
+  const box=el('div','opts');
+  const letters=['А','Б','В','Г','Д'];
+  const optBtns=[];
+  task.options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='opt';
+    b.innerHTML='<span class="letter">'+letters[i]+'</span><span class="opt-inner">'+o.t+'</span>';
+    b.addEventListener('click',()=>{
+      if(taskCtx.answered||b.disabled) return;
+      if(o.ok){
+        taskCtx.answered=true;
+        b.classList.add('correct');
+        optBtns.forEach((bb,j)=>{
+          bb.disabled=true;
+          const ex=el('div','opt-explain',task.options[j].ex);
+          if(!bb.querySelector('.opt-explain')) bb.querySelector('.opt-inner').appendChild(ex);
+          if(task.options[j].ok&&j!==i) bb.classList.add('correct');
+        });
+        completeTask(); refreshDots();
+        let extra='';
+        if(task.multi){
+          const others=task.options.filter((x,j)=>x.ok&&j!==i).length;
+          if(others>0) extra='<p style="margin-top:6px"><b>Обрати внимание:</b> в этом задании был ещё один допустимый вариант — прочитай пояснения под всеми ответами.</p>';
+        }
+        showFeedback('ok','Верно!','<p>'+task.explain+'</p>'+extra);
+        finishActions();
+      }else{
+        firstTryFailed();
+        b.classList.add('wrong'); b.disabled=true;
+        b.querySelector('.opt-inner').appendChild(el('div','opt-explain',o.ex));
+        showFeedback('bad','Не совсем','<p>Прочитай пояснение под выбранным вариантом и попробуй ещё раз — остальные варианты открыты.</p>');
+      }
+    });
+    box.appendChild(b); optBtns.push(b);
+  });
+  card.appendChild(box);
+  clearActions();
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+
+/* ---------- Движок: исключение (вычеркивание) ---------- */
+function engineDelete(card,task){
+  const box=el('div','frags');
+  const fragBtns=[];
+  task.frags.forEach((f)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='frag'; b.textContent=f.t;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',()=>{
+      if(taskCtx.answered) return;
+      b.classList.toggle('sel-del');
+      b.classList.remove('miss-final','bad-final');
+      b.setAttribute('aria-pressed',b.classList.contains('sel-del')?'true':'false');
+    });
+    box.appendChild(b); fragBtns.push(b);
+  });
+  card.appendChild(box);
+  card.appendChild(el('div','frags-legend',
+    '<span><i class="legend-swatch" style="background:var(--pink)"></i>вычеркнуто</span>'+
+    '<span><i class="legend-swatch" style="background:var(--paper)"></i>остаётся в тексте</span>'));
+
+  clearActions();
+  addActionButton('Проверить',ICONS.check,'btn-primary',()=>{
+    if(taskCtx.answered) return;
+    const missed=[], wrong=[];
+    task.frags.forEach((f,i)=>{
+      const del=fragBtns[i].classList.contains('sel-del');
+      fragBtns[i].classList.remove('miss-final','bad-final');
+      if(f.role==='drop'&&!del){ missed.push(f); fragBtns[i].classList.add('miss-final'); }
+      if(f.role==='keep'&&del){ wrong.push(f); fragBtns[i].classList.add('bad-final'); }
+    });
+    if(missed.length===0&&wrong.length===0){
+      taskCtx.answered=true;
+      fragBtns.forEach(b=>{ b.disabled=true; });
+      completeTask(); refreshDots();
+      showFeedback('ok','Чистая работа!','<p>'+task.explain+'</p>');
+      finishActions();
+    }else{
+      firstTryFailed();
+      let html='<ul>';
+      missed.forEach(f=>{ html+='<li>Это стоит <b>вычеркнуть</b>: «'+f.t.trim()+'» — '+(f.note||'второстепенная деталь.')+'</li>'; });
+      wrong.forEach(f=>{ html+='<li>Это <b>убирать нельзя</b>: «'+f.t.trim()+'» — без этого смысл разваливается.</li>'; });
+      html+='</ul><p style="margin-top:8px">Подправь вычеркивание и проверь снова.</p>';
+      showFeedback('bad','Есть промахи',html);
+    }
+  });
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+
+
+/* ---------- Движок: сопоставление микротем ---------- */
+function engineMicro(card,task){
+  const letters=['А','Б','В','Г','Д'];
+  const blockPicks=[];
+  task.blocks.forEach((blk,bi)=>{
+    const wrap=el('div','micro-block');
+    wrap.appendChild(el('div','src-text','<span class="lbl">'+(blk.label||('Абзац '+(bi+1)))+'</span>'+blk.text.replace(/\n/g,'<br>')));
+    const opts=el('div','opts');
+    blk._btns=[];
+    blk.options.forEach((o,oi)=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='opt';
+      b.innerHTML='<span class="letter">'+letters[oi]+'</span><span class="opt-inner">'+o.t+'</span>';
+      b.addEventListener('click',()=>{
+        if(taskCtx.answered) return;
+        blk._btns.forEach(x=>x.classList.remove('picked'));
+        b.classList.add('picked');
+        blockPicks[bi]=oi;
+      });
+      opts.appendChild(b); blk._btns.push(b);
+    });
+    wrap.appendChild(opts);
+    card.appendChild(wrap);
+  });
+
+  clearActions();
+  addActionButton('Проверить',ICONS.check,'btn-primary',()=>{
+    if(taskCtx.answered) return;
+    if(task.blocks.some((_,i)=>blockPicks[i]===undefined)){
+      showFeedback('neutral','Выбери микротему для каждого абзаца','<p>Должны быть отмечены все три абзаца.</p>');
+      return;
+    }
+    let allOk=true;
+    task.blocks.forEach((blk,bi)=>{
+      const pick=blockPicks[bi];
+      blk._btns.forEach((b,oi)=>{
+        b.classList.remove('correct','wrong');
+        const old=b.querySelector('.opt-explain'); if(old) old.remove();
+      });
+      if(blk.options[pick].ok){
+        blk._btns[pick].classList.add('correct');
+        blk._btns.forEach(b=>b.disabled=true);
+      }else{
+        allOk=false; firstTryFailed();
+        blk._btns[pick].classList.add('wrong');
+        blk._btns[pick].disabled=true;
+        blk._btns[pick].querySelector('.opt-inner').appendChild(el('div','opt-explain',blk.options[pick].ex));
+      }
+    });
+    if(allOk){
+      taskCtx.answered=true;
+      completeTask(); refreshDots();
+      showFeedback('ok','Все микротемы определены!','<p>'+task.explain+'</p>');
+      finishActions();
+    }else{
+      showFeedback('bad','Есть неточности','<p>Зелёным отмечены верные ответы, розовым — ошибки. Перечитай абзацы с ошибками и выбери другой вариант, затем нажми «Проверить».</p>');
+    }
+  });
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+
+/* ---------- Движок: оценка по критериям ИК («Стань экспертом») ---------- */
+function engineGrade(card,task){
+  if(task.paragraphs) card.insertAdjacentHTML('beforeend',srcBlock({paragraphs:task.paragraphs}));
+  card.insertAdjacentHTML('beforeend',srcBlock({src:task.src},'Изложение ученика'));
+  const picks={};
+  const hintNote=isExamMode()?null:el('p','task-instr','<b>Подсказка режима обучения:</b> нажимая на баллы, сверяйся с критериями в памятке на главной странице.');
+  if(hintNote) card.appendChild(hintNote);
+  task.rows.forEach(row=>{
+    const wrap=el('div','grade-row');
+    wrap.appendChild(el('h4','',row.label+(isExamMode()?'':' <span>— '+row.hint+'</span>')));
+    const btns=el('div','grade-btns');
+    row._btns=[];
+    [0,1,2].forEach(v=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='grade-btn'; b.textContent=v;
+      b.setAttribute('aria-label',row.label+': '+v+' баллов');
+      b.addEventListener('click',()=>{
+        if(taskCtx.answered) return;
+        row._btns.forEach(x=>x.classList.remove('picked','wrong'));
+        b.classList.add('picked');
+        picks[row.id]=v;
+      });
+      btns.appendChild(b); row._btns.push(b);
+    });
+    wrap.appendChild(btns);
+    card.appendChild(wrap);
+  });
+
+  clearActions();
+  addActionButton('Сверить с экспертом',ICONS.check,'btn-primary',()=>{
+    if(taskCtx.answered) return;
+    if(task.rows.some(r=>picks[r.id]===undefined)){
+      showFeedback('neutral','Оцени все три критерия','<p>Выставь баллы по ИК1, ИК2 и ИК3.</p>');
+      return;
+    }
+    let allOk=true;
+    task.rows.forEach(r=>{
+      const ok=picks[r.id]===r.right;
+      r._btns.forEach(b=>{
+        b.classList.remove('correct','wrong');
+        if(Number(b.textContent)===picks[r.id]) b.classList.add(ok?'correct':'wrong');
+        b.disabled=true;
+      });
+      if(!ok){ allOk=false; firstTryFailed(); }
+    });
+    if(allOk){
+      taskCtx.answered=true;
+      completeTask(); refreshDots();
+      const list='<ul>'+task.rows.map(r=>'<li><b>'+r.label+':</b> '+r.ex+'</li>').join('')+'</ul>';
+      showFeedback('ok','Оценка совпала с экспертной!',list+'<p style="margin-top:8px">'+task.explain+'</p>');
+      finishActions();
+    }else{
+      firstTryFailed();
+      task.rows.forEach(r=>{
+        if(picks[r.id]!==r.right){
+          r._btns.forEach(b=>{ b.disabled=false; b.classList.remove('picked'); });
+          delete picks[r.id];
+        }
+      });
+      showFeedback('bad','По некоторым критериям оценка другая','<p>Зелёным отмечены верные строки, розовым — те, где балл стоит пересмотреть. Подумай: все ли микротемы переданы? Везде ли применены приёмы сжатия? Нет ли логических сбоев? Затем сверься снова.</p>');
+    }
+  });
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+}
+
+/* ---------- Движок: свободная компрессия с чек-листом ---------- */
+function engineWrite(card,task){
+  card.insertAdjacentHTML('beforeend',srcBlock(task));
+  let microEl=null;
+  if(task.microtopic && !isExamMode()){
+    microEl=el('p','task-instr','<b>Опора:</b> '+task.microtopic);
+    card.appendChild(microEl);
+  }
+
+  const area=document.createElement('textarea');
+  const st=state.st[state.cur.s], idx=state.cur.t;
+  area.value=st.draft[idx]||'';
+  area.className='write-area';
+  area.setAttribute('aria-label','Поле для твоего сжатого текста');
+  area.placeholder='Пиши здесь свою сжатую версию…';
+  card.appendChild(area);
+
+  const counter=el('div','word-counter');
+  counter.innerHTML='<span class="count" id="wc">Слов: 0</span><span class="hint">'+(task.minWords?('на экзамене — не менее '+task.minWords+' слов (все слова, включая служебные)'):'сравни объём с исходником: сжатый текст должен быть заметно короче')+'</span>';
+  card.appendChild(counter);
+  const wc=counter.querySelector('#wc');
+  function updateCounter(){
+    const n=countWords(area.value);
+    wc.textContent='Слов: '+n;
+    wc.classList.remove('enough','few');
+    if(task.minWords) wc.classList.add(n>=task.minWords?'enough':'few');
+    else if(n>0) wc.classList.add('enough');
+  }
+  updateCounter();
+  area.addEventListener('input',()=>{
+    st.draft[idx]=area.value; st.checks[idx]=[];
+    inputs.forEach(x=>{x.checked=false;x.closest('label').classList.remove('checked');});
+    updateCounter(); updateButton(); saveState();
+  });
+
+  card.appendChild(el('p','task-instr','<b>Самопроверка:</b> отметь каждый пункт, только если честно можешь подтвердить его своим текстом.'));
+  const list=el('div','checklist');
+  const inputs=[];
+  task.checklist.forEach((c,i)=>{
+    const lab=document.createElement('label');
+    lab.className='check-item';
+    const inp=document.createElement('input');
+    inp.type='checkbox';
+    inp.checked=Boolean(st.checks[idx] && st.checks[idx][i]);
+    lab.classList.toggle('checked',inp.checked);
+    const span=document.createElement('span');
+    span.textContent=c;
+    lab.appendChild(inp); lab.appendChild(span);
+    inp.addEventListener('change',()=>{
+      lab.classList.toggle('checked',inp.checked);
+      st.checks[idx]=inputs.map(x=>x.checked); saveState(); updateButton();
+    });
+    inputs.push(inp); list.appendChild(lab);
+  });
+  card.appendChild(list);
+
+  const samples=el('div','samples');
+  if(task.microtopics){
+    samples.appendChild(el('div','answer-block open','<b>Учебная формулировка микротем</b><ol>'+task.microtopics.map(m=>'<li>'+m+'</li>').join('')+'</ol>'));
+  }
+  if(task.microtopic && isExamMode()){
+    samples.appendChild(el('div','answer-block open','<b>Опора-микротема</b><p>'+task.microtopic+'</p>'));
+  }
+  task.samples.forEach(smp=>{
+    const d=el('div','sample','<b>'+smp.label+'</b>'+smp.text.replace(/\n/g,'<br>')+'<div class="tech">'+smp.tech+'</div>');
+    samples.appendChild(d);
+  });
+  card.appendChild(samples);
+
+  clearActions();
+  const goBtn=addActionButton('Показать образцы и завершить',ICONS.check,'btn-primary',()=>{
+    if(taskCtx.answered) return;
+    if(countWords(area.value)<(task.minWords||1)||!inputs.every(x=>x.checked)){
+      showFeedback('neutral','Проверь объём и чек-лист','<p>Напиши текст необходимого объёма и отметь все пункты самопроверки.</p>');
+      return;
+    }
+    taskCtx.answered=true;
+    area.disabled=true;
+    inputs.forEach(x=>x.disabled=true);
+    samples.classList.add('open');
+    completeTask(); refreshDots();
+    showFeedback('neutral','Выполнено с самопроверкой','<p>Сравни свою версию с образцами ниже. Совпадают ли микротемы? Какие приёмы применены? Автоматическая оценка содержания не выставляется.</p>');
+    samples.scrollIntoView({behavior:'smooth',block:'nearest'});
+    finishActions();
+  });
+  function updateButton(){goBtn.disabled=countWords(area.value)<(task.minWords||1)||!inputs.every(x=>x.checked);}
+  updateButton();
+  addActionButton('К станциям',ICONS.home,'btn-ghost',()=>{ renderHome(); showScreen('home'); });
+  if(st.res[idx]==='self'){
+    taskCtx.answered=true; area.disabled=true; inputs.forEach(x=>x.disabled=true);
+    samples.classList.add('open'); finishActions();
+  }
+}
+
+/* ---------- Карта навыков ---------- */
+function renderResults(){
+  const list=$('#skillList');
+  list.innerHTML='';
+  let anyDone=false, sum=0, cnt=0;
+  SKILLS.forEach(sk=>{
+    let done=0, first=0, total=0;
+    sk.stations.forEach(sid=>{
+      state.st[sid].res.forEach((r,i)=>{ if(stationById(sid).tasks[i].type==='write') return; total++; if(r!==null){ done++; if(r===true) first++; } });
+    });
+    const pct=done?Math.round(first/done*100):null;
+    if(done){ anyDone=true; sum+=pct; cnt++; }
+    const row=el('div','skill-row');
+    row.innerHTML=
+      '<div class="skill-head"><span class="skill-name">'+sk.name+'</span>'+
+      '<span class="skill-pct">'+(done?(pct+'%'):'ещё не начато')+'</span></div>'+
+      '<div class="skill-bar"><i style="width:'+(done?pct:0)+'%;background:'+sk.color+'"></i></div>'+
+      (done&&pct<80?'<div class="skill-tip">'+sk.tip+'</div>':
+       (done?'<div class="skill-tip">Навык в порядке — поддерживай форму регулярными тренировками.</div>':
+       '<div class="skill-tip">Пройди задания, чтобы навык появился на карте.</div>'));
+    list.appendChild(row);
+  });
+
+  const written=STATIONS.flatMap(s=>s.tasks.map((t,i)=>({t:t,r:state.st[s.id].res[i]}))).filter(x=>x.t.type==='write');
+  const writtenDone=written.filter(x=>x.r==='self').length;
+  list.appendChild(el('div','skill-row','<div class="skill-head"><span class="skill-name">Письменные работы: самопроверка</span><span class="skill-pct">'+writtenDone+' из '+written.length+'</span></div><div class="skill-bar"><i style="width:'+(writtenDone/written.length*100)+'%;background:#F2D06B"></i></div><div class="skill-tip">Выполнение не означает правильность: сверяй с образцом или попроси учителя проверить.</div>'));
+  const box=$('#overallBox');
+  const doneN=doneTasksCount();
+  if(!anyDone){
+    box.innerHTML='<h3>Пройдено заданий: '+doneN+' из '+TOTAL_TASKS+'</h3><p>Для оценки точности выполни объективно проверяемые задания.</p>';
+  }else{
+    const objective=STATIONS.flatMap(s=>s.tasks.map((t,i)=>({t:t,r:state.st[s.id].res[i]}))).filter(x=>x.t.type!=='write'&&x.r!==null);
+    const avg=Math.round(objective.filter(x=>x.r===true).length/objective.length*100);
+    let msg;
+    if(avg>=90) msg='Выдающийся результат! Приёмы компрессии работают почти безошибочно. Переходи к полным изложениям — и держи темп до экзамена.';
+    else if(avg>=70) msg='Уверенный уровень. Обрати внимание на навыки с подсказками — именно они сейчас «съедают» баллы ИК2 и ИК3.';
+    else msg='База заложена, и это главное. Возвращайся к станциям с подсказками: короткие регулярные тренировки по 10–15 минут дадут больше, чем редкие марафоны.';
+    box.innerHTML='<h3>Пройдено заданий: '+doneN+' из '+TOTAL_TASKS+' · средняя точность '+avg+'%</h3><p>'+msg+'</p>';
+  }
+}
+
+/* ---------- Сброс прогресса ---------- */
+function openModal(){ $('#modalBack').classList.add('show'); $('#btnModalNo').focus(); }
+function closeModal(){ $('#modalBack').classList.remove('show'); }
+function resetAll(){
+  state=blankState();
+  delete memoryState.train; delete memoryState.exam; try{['-train','-exam','-mode'].forEach(s=>localStorage.removeItem(LS_KEY+s));}catch(e){storageOK=false;}
+  taskCtx=null; $('#taskCard').replaceChildren(); $('#taskActions').replaceChildren(); $('#feedbackBox').replaceChildren(); $('#theoryBlock').open=false;
+  renderHome(); updateProgress();
+  closeModal();
+  showScreen('home');
+  toast('Прогресс сброшен. Начинаем с чистого листа!');
+}
+
+/* ---------- Инициализация ---------- */
+function bindGlobal(){
+  $('#brandHome').addEventListener('click',()=>{ renderHome(); showScreen('home'); });
+  $('#btnSkillMap').addEventListener('click',()=>{ renderResults(); showScreen('results'); });
+  $('#btnBackToMap').addEventListener('click',()=>{ renderHome(); showScreen('home'); });
+  $('#btnStart').addEventListener('click',()=>{
+    const next=STATIONS.find(s=>!state.st[s.id].done)||STATIONS[0];
+    openStation(next.id);
+  });
+  $('#modeTrain').addEventListener('click',()=>setMode('train'));
+  $('#modeExam').addEventListener('click',()=>setMode('exam'));
+  $('#btnReset').addEventListener('click',openModal);
+  $('#btnResetGlobal').addEventListener('click',openModal);
+  $('#btnReset2').addEventListener('click',openModal);
+  $('#btnModalYes').addEventListener('click',resetAll);
+  $('#btnModalNo').addEventListener('click',closeModal);
+  $('#modalBack').addEventListener('click',(e)=>{ if(e.target===$('#modalBack')) closeModal(); });
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+}
+loadState();
+bindGlobal();
+renderHome();
+updateProgress();
+</script>
+<!-- Про100: методико-техническая редакция 2.0; исходные номера сохранены. -->
+</body>
+</html>
